@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NetWatch 2026 — active tab highlight: 18dp radius, raised glass -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/nw_surface_hi"/>
+    <corners android:radius="18dp"/>
+</shape>

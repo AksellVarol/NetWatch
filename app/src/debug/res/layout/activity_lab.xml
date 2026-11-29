@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/nw_bg">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_nav_flask" android:contentDescription="@string/desc_flask"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lab_title" android:textColor="@color/nw_text" android:textSize="20sp" android:textStyle="bold" android:layout_marginStart="10dp"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lab_subtitle" android:textColor="@color/nw_muted" android:textSize="13sp" android:layout_marginTop="4dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lab_sim_note" android:textColor="@color/nw_muted" android:textSize="12sp" android:layout_marginTop="2dp"/>
+<!-- Test rows -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_bg" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_marginTop="14dp">
+<LinearLayout android:id="@+id/btnLabUnit" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_check" android:contentDescription="@string/desc_check"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_unit_title" android:textColor="@color/nw_text" android:textSize="14sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_unit_sub" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBadgeUnit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="12sp" android:background="@drawable/badge_bg" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp"/>
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:id="@+id/btnLabIntegration" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_globe" android:contentDescription="@string/desc_globe"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_integration_title" android:textColor="@color/nw_text" android:textSize="14sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_integration_sub" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBadgeIntegration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="12sp" android:background="@drawable/badge_bg" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp"/>
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:id="@+id/btnLabCross" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_wave" android:contentDescription="@string/desc_wave"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_cross_title" android:textColor="@color/nw_text" android:textSize="14sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_cross_sub" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBadgeCross" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="12sp" android:background="@drawable/badge_bg" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp"/>
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:id="@+id/btnLabStress" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_bolt" android:contentDescription="@string/desc_bolt"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_stress_title" android:textColor="@color/nw_text" android:textSize="14sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_stress_sub" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBadgeStress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="12sp" android:background="@drawable/badge_bg" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp"/>
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:id="@+id/btnLabSim" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_server" android:contentDescription="@string/desc_server"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_sim_title" android:textColor="@color/nw_text" android:textSize="14sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_sim_sub" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBadgeSim" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="12sp" android:background="@drawable/badge_bg" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp"/>
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:id="@+id/btnLabStats" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_gauge" android:contentDescription="@string/desc_gauge"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_stats_title" android:textColor="@color/nw_text" android:textSize="14sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lab_stats_sub" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBadgeStats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="12sp" android:background="@drawable/badge_bg" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp"/>
+</LinearLayout>
+</LinearLayout>
+<Button android:id="@+id/btnLabAll" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/lab_run_all" android:background="@drawable/btn_cyan" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:layout_marginTop="14dp"/>
+<Button android:id="@+id/btnLabExport" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/lab_export" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:layout_marginTop="8dp"/>
+<TextView android:id="@+id/tvLabSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:textColor="@color/nw_text" android:textSize="13sp" android:padding="12dp" android:layout_marginTop="10dp" android:text="@string/lab_summary_empty"/>
+<TextView android:id="@+id/tvLab" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="12dp"/>
+</LinearLayout>
+</ScrollView>

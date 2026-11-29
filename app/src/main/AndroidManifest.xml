@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<!-- NW-A07 (v2.12.1): Android 12+ requires FINE and COARSE to be declared
+     and requested together; FINE (precise) is what unlocks the SSID. -->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<!-- v2.9.6: legacy report exports (API 21-28) write to the public
+     Downloads/NetWatch folder. API 29+ uses MediaStore and never needs it. -->
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+<application android:name=".NetWatchApp" android:label="NetWatch" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.NetWatch" android:networkSecurityConfig="@xml/network_security_config" android:allowBackup="false" android:supportsRtl="true">
+<activity android:name=".MainActivity" android:exported="true">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity>
+<receiver android:name=".NetWatchWidget" android:exported="true" android:label="NetWatch">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/netwatch_widget_info"/>
+</receiver>
+<activity android:name=".GamingActivity" android:exported="false"/>
+<!-- Bridge Phase 2: the independent MUSE BRIDGE page (no new permission). -->
+<activity android:name=".BridgeActivity" android:exported="false"/>
+<!-- Intelligence Core. NWA-05 (v2.12.0): no longer a share target —
+     exported=false and no ACTION_SEND filter. Replies come back through
+     the in-app «چسباندن پاسخ» button (clipboard + user confirmation +
+     exact request-id match). -->
+<activity android:name=".AiActivity" android:exported="false" android:launchMode="singleTop" android:label="هوشمند"/>
+<!-- v2.9.6: minimal read-only provider for legacy (API 21-28) report
+     exports in Downloads/NetWatch. No androidx FileProvider exists in
+     this project (zero dependencies). API 29+ never uses it. -->
+<provider android:name=".ExportFileProvider" android:authorities="com.aksell.netwatch.exports" android:exported="false" android:grantUriPermissions="true"/>
+<service android:name=".MonitorService" android:foregroundServiceType="dataSync" android:exported="false"/>
+</application>
+</manifest>

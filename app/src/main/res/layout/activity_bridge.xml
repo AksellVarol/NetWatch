@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/nw_bg">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_w_shield" android:contentDescription="@string/desc_shield"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bridge_title" android:textColor="@color/nw_text" android:textSize="20sp" android:textStyle="bold" android:layout_marginStart="10dp"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bridge_subtitle" android:textColor="@color/nw_muted" android:textSize="13sp" android:layout_marginTop="4dp"/>
+<!-- Status card -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_bg" android:padding="14dp" android:layout_marginTop="14dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bridge_status_title" android:textColor="@color/nw_text" android:textSize="15sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvBridgeCounts" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="8dp"/>
+<TextView android:id="@+id/tvBridgeLastCrash" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="4dp"/>
+<TextView android:id="@+id/tvBridgeRecording" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="4dp"/>
+</LinearLayout>
+<!-- Health check -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_bg" android:padding="14dp" android:layout_marginTop="12dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bridge_health_title" android:textColor="@color/nw_text" android:textSize="15sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvBridgeHealthHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bridge_health_hint" android:textColor="@color/nw_text2" android:textSize="12sp" android:layout_marginTop="6dp"/>
+<Button android:id="@+id/btnBridgeHealth" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/bridge_run_health" android:background="@drawable/btn_cyan" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+<LinearLayout android:id="@+id/bridgeHealthContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout>
+<!-- Crash reports -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_bg" android:padding="14dp" android:layout_marginTop="12dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bridge_crash_title" android:textColor="@color/nw_text" android:textSize="15sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvBridgeCrashEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bridge_crash_empty" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="8dp"/>
+<LinearLayout android:id="@+id/bridgeCrashContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout>
+<!-- Diagnostic report -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_bg" android:padding="14dp" android:layout_marginTop="12dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bridge_report_title" android:textColor="@color/nw_text" android:textSize="15sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bridge_report_about" android:textColor="@color/nw_text2" android:textSize="12sp" android:layout_marginTop="6dp"/>
+<CheckBox android:id="@+id/cbBridgeNetwork" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bridge_include_network" android:textColor="@color/nw_text" android:textSize="13sp" android:layout_marginTop="10dp"/>
+<TextView android:id="@+id/tvBridgeNetworkWarn" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bridge_network_warn" android:textColor="@color/nw_warn" android:textSize="12sp" android:layout_marginTop="6dp" android:visibility="gone"/>
+<Button android:id="@+id/btnBridgePreview" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/bridge_preview" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:textSize="14sp" android:layout_marginTop="10dp"/>
+<Button android:id="@+id/btnBridgePreviewToggle" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/bridge_show_json" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:textSize="13sp" android:layout_marginTop="8dp"/>
+<TextView android:id="@+id/tvBridgePreview" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:textColor="@color/nw_text2" android:textSize="12sp" android:padding="12dp" android:layout_marginTop="8dp" android:text="@string/bridge_preview_empty"/>
+<Button android:id="@+id/btnBridgeShare" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/bridge_share" android:background="@drawable/btn_cyan" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+<Button android:id="@+id/btnBridgeShareNetwork" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/bridge_share_network" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:textSize="14sp" android:layout_marginTop="8dp" android:visibility="gone"/>
+</LinearLayout>
+</LinearLayout>
+</ScrollView>

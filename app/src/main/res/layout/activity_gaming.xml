@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/nw_bg">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<!-- Header -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<Button android:id="@+id/btnGBack" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:background="@drawable/btn_secondary" android:textColor="@color/nw_text" android:textSize="24sp"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/gaming_title" android:textColor="@color/nw_text" android:textSize="20sp" android:textStyle="bold" android:layout_marginStart="10dp"/>
+<ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_w_gamepad" android:contentDescription="@string/desc_gamepad"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/sectionGMain" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<!-- Game card -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@drawable/card_bg" android:padding="14dp" android:layout_marginTop="12dp" android:gravity="center_vertical">
+<ImageView android:layout_width="52dp" android:layout_height="52dp" android:src="@drawable/ic_w_gamepad" android:contentDescription="@string/desc_gamepad"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+<TextView android:id="@+id/tvGameTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/game_cod_mobile" android:textColor="@color/nw_text" android:textSize="16sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvGameSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gaming_benchmark_note" android:textColor="@color/nw_text2" android:textSize="12sp" android:layout_marginTop="2dp"/>
+</LinearLayout>
+<Button android:id="@+id/btnGMenu" android:layout_width="48dp" android:layout_height="48dp" android:text="⌄" android:background="@android:color/transparent" android:textColor="@color/nw_text" android:textSize="22sp"/>
+</LinearLayout>
+<!-- Big stats -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_bg" android:padding="14dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_bars" android:contentDescription="@string/desc_bars"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gaming_ping_avg" android:textColor="@color/nw_text2" android:textSize="12sp" android:layout_marginStart="6dp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBigPing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text" android:textSize="28sp" android:textStyle="bold" android:layout_marginTop="4dp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_bg" android:padding="14dp" android:layout_marginStart="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_bars" android:contentDescription="@string/desc_bars"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_packet_loss" android:textColor="@color/nw_text2" android:textSize="12sp" android:layout_marginStart="6dp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvBigLoss" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text" android:textSize="28sp" android:textStyle="bold" android:layout_marginTop="4dp"/>
+</LinearLayout>
+</LinearLayout>
+<!-- Chart -->
+<com.aksell.netwatch.GraphView android:id="@+id/graphGaming" android:layout_width="match_parent" android:layout_height="180dp" android:background="@drawable/card_bg" android:layout_marginTop="12dp"/>
+<TextView android:id="@+id/tvGChartStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/chart_stats_empty" android:textColor="@color/nw_text2" android:textSize="12sp" android:layout_marginTop="6dp"/>
+<!-- Range chips -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
+<Button android:id="@+id/btnRange1" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:text="@string/range_1min" android:background="@drawable/chip_sel" android:textColor="#FFFFFF"/>
+<Button android:id="@+id/btnRange5" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:text="@string/range_5min" android:background="@drawable/chip_unsel" android:textColor="@color/nw_text" android:layout_marginStart="6dp"/>
+<Button android:id="@+id/btnRange15" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:text="@string/range_15min" android:background="@drawable/chip_unsel" android:textColor="@color/nw_text" android:layout_marginStart="6dp"/>
+<Button android:id="@+id/btnRange30" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:text="@string/range_30min" android:background="@drawable/chip_unsel" android:textColor="@color/nw_text" android:layout_marginStart="6dp"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gaming_range_note" android:textColor="@color/nw_muted" android:textSize="12sp" android:layout_marginTop="4dp"/>
+<!-- Jitter / Min-Max / Bufferbloat -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@drawable/card_bg" android:padding="14dp" android:layout_marginTop="12dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gaming_jitter_label" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+<TextView android:id="@+id/tvGJitter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
+</LinearLayout>
+<View android:layout_width="1dp" android:layout_height="36dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gaming_min_max" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+<TextView android:id="@+id/tvGMinMax" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
+</LinearLayout>
+<View android:layout_width="1dp" android:layout_height="36dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_bufferbloat" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+<TextView android:id="@+id/tvGBb" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/placeholder_dash" android:textColor="@color/nw_text" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
+</LinearLayout>
+</LinearLayout>
+<!-- Gaming Ready banner -->
+<LinearLayout android:id="@+id/bannerReady" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@drawable/widget_live" android:padding="14dp" android:layout_marginTop="12dp" android:gravity="center_vertical" android:visibility="gone">
+<ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_w_check" android:contentDescription="@string/desc_check"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:id="@+id/tvReadyTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gaming_ready_title" android:textColor="@color/nw_ok" android:textSize="15sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvReadySub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gaming_ready_sub" android:textColor="@color/nw_text2" android:textSize="12sp"/>
+</LinearLayout>
+</LinearLayout>
+<!-- Rows -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_bg" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_marginTop="12dp">
+<LinearLayout android:id="@+id/btnGRowWifi" android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_w_wifi" android:contentDescription="@string/desc_wifi"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/gaming_wifi_vs_mobile" android:textColor="@color/nw_text2" android:textSize="14sp" android:layout_marginStart="10dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:importantForAccessibility="no" android:textColor="@color/nw_muted" android:textSize="18sp"/>
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/nw_surface2"/>
+<LinearLayout android:id="@+id/btnGRowVpn" android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_w_shield" android:contentDescription="@string/desc_shield"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/gaming_vpn_test" android:textColor="@color/nw_text2" android:textSize="14sp" android:layout_marginStart="10dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:importantForAccessibility="no" android:textColor="@color/nw_muted" android:textSize="18sp"/>
+</LinearLayout>
+</LinearLayout>
+<!-- Actions -->
+<Button android:id="@+id/btnGPing" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/gaming_start_monitoring" android:background="@drawable/btn_cyan" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:layout_marginTop="14dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+<Button android:id="@+id/btnGBuffer" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/label_bufferbloat" android:background="@color/nw_surface2" android:textColor="@color/nw_text"/>
+<Button android:id="@+id/btnGStability" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/gaming_stability" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:layout_marginStart="8dp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+<Button android:id="@+id/btnGRoute" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/gaming_route" android:background="@color/nw_surface2" android:textColor="@color/nw_text"/>
+<Button android:id="@+id/btnGDiag" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/gaming_diag_wifi_mobile" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:layout_marginStart="8dp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+<Button android:id="@+id/btnGVpn" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/gaming_vpn_compare" android:background="@color/nw_surface2" android:textColor="@color/nw_text"/>
+<Button android:id="@+id/btnGMatch" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/gaming_match_report" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:layout_marginStart="8dp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+<Button android:id="@+id/btnGChart" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/gaming_chart_export" android:background="@color/nw_surface2" android:textColor="@color/nw_text"/>
+<Button android:id="@+id/btnGExport" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/gaming_export" android:background="@color/nw_surface2" android:textColor="@color/nw_text" android:layout_marginStart="8dp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvGMain" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="@color/nw_text2" android:textSize="14sp" android:layout_marginTop="12dp"/>
+<TextView android:id="@+id/tvGStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gaming_stats_empty" android:textColor="@color/nw_text" android:textSize="14sp" android:layout_marginTop="12dp"/>
+<TextView android:id="@+id/tvGDiag" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="12dp"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/sectionGHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gaming_history_title" android:textColor="@color/nw_text" android:textSize="18sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+<TextView android:id="@+id/tvGHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="8dp"/>
+</LinearLayout>
+</LinearLayout>
+</ScrollView>

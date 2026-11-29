@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NetWatch 2026 — Dark (default) tokens. Spec §2.
+     Legacy names (nw_bg, nw_surface…) kept as aliases so old layouts keep working.
+     New code should use nw_canvas / nw_ink / nw_mint_text etc. directly. -->
+<resources>
+    <!-- 2026 tokens -->
+    <color name="nw_canvas">#05060A</color>
+    <color name="nw_surface">#14FFFFFF</color>
+    <color name="nw_surface_hi">#16FFFFFF</color>
+    <color name="nw_stroke">#16FFFFFF</color>
+    <color name="nw_hairline">#12FFFFFF</color>
+    <color name="nw_ink">#F6F8FB</color>
+    <color name="nw_ink_2">#9AA3B2</color>
+    <color name="nw_ink_3">#6B7280</color>
+    <color name="nw_mint">#3EE6A8</color>
+    <color name="nw_mint_deep">#0FD6A0</color>
+    <color name="nw_cyan">#22D3EE</color>
+    <color name="nw_azure">#5B8CFF</color>
+    <color name="nw_violet">#8B5CF6</color>
+    <color name="nw_amber">#FFB84D</color>
+    <color name="nw_rose">#FF6B81</color>
+    <color name="nw_mint_text">#3EE6A8</color>
+    <color name="nw_amber_text">#FFB84D</color>
+    <color name="nw_rose_text">#FF6B81</color>
+
+    <!-- Legacy aliases → 2026 tokens (so existing layouts get glass for free) -->
+    <color name="nw_bg">@color/nw_canvas</color>
+    <color name="nw_surface2">@color/nw_surface_hi</color>
+    <color name="nw_border">@color/nw_stroke</color>
+    <color name="nw_text">@color/nw_ink</color>
+    <color name="nw_text2">@color/nw_ink_2</color>
+    <color name="nw_muted">@color/nw_ink_3</color>
+    <color name="nw_primary">@color/nw_azure</color>
+    <color name="nw_primary_container">@color/nw_azure</color>
+    <color name="nw_on_primary">#FFFFFF</color>
+    <color name="nw_ok">@color/nw_mint</color>
+    <color name="nw_warn">@color/nw_amber</color>
+    <color name="nw_bad">@color/nw_rose</color>
+    <color name="nw_info">@color/nw_cyan</color>
+    <color name="nw_nav_bg">@color/nw_surface_hi</color>
+    <color name="nw_glow">@color/nw_mint_deep</color>
+    <color name="nw_icon_bg">@color/nw_surface</color>
+    <color name="nw_teal">@color/nw_ok</color>
+    <color name="nw_teal_dark">@color/nw_primary_container</color>
+    <color name="nw_blue">@color/nw_primary_container</color>
+    <color name="nw_blue_light">@color/nw_primary</color>
+    <color name="nw_blue_dark">#1D4ED8</color>
+    <color name="nw_green">@color/nw_ok</color>
+    <color name="nw_red">@color/nw_bad</color>
+</resources>

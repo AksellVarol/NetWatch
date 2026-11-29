@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- cleartext فقط برای همین دو دامنه مجاز است — پروب HTTP عمدی
+     (example.com) و چک captive portal عمدی (connectivitycheck.gstatic.com).
+     NWA-08 (v2.12.0): ip-api.com حذف شد؛ fallback لوکیشن حالا HTTPS است.
+     بقیه ترافیک cleartext مسدود است (base-config). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">example.com</domain>
+        <domain includeSubdomains="true">connectivitycheck.gstatic.com</domain>
+    </domain-config>
+</network-security-config>

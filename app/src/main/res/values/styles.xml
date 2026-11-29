@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NetWatch 2026: floating chrome — transparent bars over aurora. -->
+    <style name="Theme.NetWatch" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nw_canvas</item>
+        <item name="android:colorPrimary">@color/nw_azure</item>
+        <item name="android:colorPrimaryDark">@color/nw_canvas</item>
+        <item name="android:colorAccent">@color/nw_azure</item>
+        <item name="android:textColorPrimary">@color/nw_ink</item>
+        <item name="android:textColorSecondary">@color/nw_ink_2</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Type — Spec §3 (Inter via assets/fonts when added; system sans until then) -->
+    <style name="Text.NetWatch.Title">
+        <item name="android:textSize">29sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/nw_ink</item>
+        <item name="android:letterSpacing">-0.035</item>
+    </style>
+    <style name="Text.NetWatch.Hero">
+        <item name="android:textSize">27sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/nw_ink</item>
+        <item name="android:letterSpacing">-0.04</item>
+    </style>
+    <style name="Text.NetWatch.Metric">
+        <item name="android:textSize">23sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/nw_ink</item>
+        <item name="android:letterSpacing">-0.04</item>
+    </style>
+    <style name="Text.NetWatch.Body">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/nw_ink</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <style name="Text.NetWatch.Caption">
+        <item name="android:textSize">10.5sp</item>
+        <item name="android:textColor">@color/nw_ink_2</item>
+    </style>
+    <style name="Text.NetWatch.Eyebrow">
+        <item name="android:textSize">9.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/nw_ink_3</item>
+        <item name="android:letterSpacing">0.15</item>
+    </style>
+    <style name="Text.NetWatch.Micro">
+        <item name="android:textSize">8.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/nw_ink_3</item>
+        <item name="android:letterSpacing">0.1</item>
+    </style>
+</resources>

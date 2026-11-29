@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NetWatch" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/nw_bg</item>
+        <item name="android:colorPrimary">@color/nw_primary_container</item>
+        <item name="android:colorPrimaryDark">@color/nw_bg</item>
+        <item name="android:colorAccent">@color/nw_primary</item>
+        <item name="android:textColorPrimary">@color/nw_text</item>
+        <item name="android:textColorSecondary">@color/nw_text2</item>
+        <item name="android:statusBarColor">@color/nw_bg</item>
+        <item name="android:navigationBarColor">@color/nw_nav_bg</item>
+    </style>
+</resources>

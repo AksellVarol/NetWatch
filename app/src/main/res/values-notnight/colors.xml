@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NetWatch 2026 — Light tokens (values-notnight). Spec §2.
+     Mint/amber/rose are too light as text on white — use *_text variants. -->
+<resources>
+    <color name="nw_canvas">#EFF2F8</color>
+    <color name="nw_surface">#A6FFFFFF</color>
+    <color name="nw_surface_hi">#D9FFFFFF</color>
+    <color name="nw_stroke">#120B0D12</color>
+    <color name="nw_hairline">#120B0D12</color>
+    <color name="nw_ink">#0B0D12</color>
+    <color name="nw_ink_2">#5A6274</color>
+    <color name="nw_ink_3">#8A90A0</color>
+    <color name="nw_mint">#3EE6A8</color>
+    <color name="nw_mint_deep">#0FD6A0</color>
+    <color name="nw_cyan">#22D3EE</color>
+    <color name="nw_azure">#5B8CFF</color>
+    <color name="nw_violet">#8B5CF6</color>
+    <color name="nw_amber">#FFB84D</color>
+    <color name="nw_rose">#FF6B81</color>
+    <color name="nw_mint_text">#0B8F6B</color>
+    <color name="nw_amber_text">#B45309</color>
+    <color name="nw_rose_text">#B91C1C</color>
+
+    <!-- Legacy aliases -->
+    <color name="nw_bg">@color/nw_canvas</color>
+    <color name="nw_surface2">@color/nw_surface_hi</color>
+    <color name="nw_border">@color/nw_stroke</color>
+    <color name="nw_text">@color/nw_ink</color>
+    <color name="nw_text2">@color/nw_ink_2</color>
+    <color name="nw_muted">@color/nw_ink_3</color>
+    <color name="nw_primary">@color/nw_azure</color>
+    <color name="nw_primary_container">@color/nw_azure</color>
+    <color name="nw_on_primary">#FFFFFF</color>
+    <color name="nw_ok">@color/nw_mint_text</color>
+    <color name="nw_warn">@color/nw_amber_text</color>
+    <color name="nw_bad">@color/nw_rose_text</color>
+    <color name="nw_info">#0369A1</color>
+    <color name="nw_nav_bg">@color/nw_surface_hi</color>
+    <color name="nw_glow">@color/nw_mint_deep</color>
+    <color name="nw_icon_bg">@color/nw_surface</color>
+    <color name="nw_teal">@color/nw_ok</color>
+    <color name="nw_teal_dark">@color/nw_primary_container</color>
+    <color name="nw_blue">@color/nw_primary_container</color>
+    <color name="nw_blue_light">@color/nw_primary</color>
+    <color name="nw_blue_dark">#1D4ED8</color>
+    <color name="nw_green">@color/nw_ok</color>
+    <color name="nw_red">@color/nw_bad</color>
+</resources>
