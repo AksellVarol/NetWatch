@@ -663,17 +663,9 @@ class MainActivity : Activity() {
             window.setNavigationBarContrastEnforced(false)
         }
         setContentView(R.layout.activity_main)
-        // Aurora layer behind content (view-level, blur on API 31+ only).
-        try {
-            val root = findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0) as? android.view.ViewGroup
-            if (root != null && root.findViewById<AuroraBackgroundView>(android.R.id.content) == null) {
-                val aurora = AuroraBackgroundView(this)
-                aurora.layoutParams = android.view.ViewGroup.LayoutParams(
-                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
-                    android.view.ViewGroup.LayoutParams.MATCH_PARENT)
-                root.addView(aurora, 0)
-            }
-        } catch (e: Exception) { /* aurora is decorative — never break launch */ }
+        // Aurora is declared in activity_main.xml (FrameLayout behind content).
+        // Do NOT add it programmatically into the LinearLayout — it would push
+        // the ScrollView to 0 height (v2.13.0 bug: app showed aurora only).
         requestRuntimePermissions()
         askGeoConsentOnce()
         tvStatus = findViewById(R.id.tvStatus); tvStatusSub = findViewById(R.id.tvStatusSub); tvCount = findViewById(R.id.tvCount)
