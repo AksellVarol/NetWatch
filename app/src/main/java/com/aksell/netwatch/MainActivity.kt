@@ -624,6 +624,7 @@ class MainActivity : Activity() {
         // NetWatch 2026 hero (mockup Overview): ring + verdict + stats + live probes
         try {
             if (::heroRing.isInitialized) heroRing.progress = if (okPct < 0) 0 else okPct
+            if (::verdictTitle.isInitialized) verdictTitle.text = qualityWord
             if (::verdictSub.isInitialized) verdictSub.text = "${summary.title} — ${summary.sub}"
             if (::statPing.isInitialized) statPing.text = if (pingCf.ok) "${"%.0f".format(java.util.Locale.US, pingCf.avgMs)}" else "—"
             if (::statJitter.isInitialized) statJitter.text = if (pingCf.ok) "${"%.0f".format(java.util.Locale.US, pingCf.jitterMs)}" else "—"
@@ -689,7 +690,6 @@ class MainActivity : Activity() {
             Quality.ScoreResult.NotAvailable -> "—"
         }
         tvStatus.text = qualityWord
-        if (::verdictTitle.isInitialized) verdictTitle.text = qualityWord
         tvStatusSub.text = "${summary.title} — ${summary.sub}"
         // v2.11.1 Phase 1b: sparklines removed from the Home stat cards; the
         // trend still lives in the 60-second chart below (graph.points).
@@ -748,6 +748,11 @@ class MainActivity : Activity() {
         askGeoConsentOnce()
         tvStatus = findViewById(R.id.tvStatus); tvStatusSub = findViewById(R.id.tvStatusSub); tvCount = findViewById(R.id.tvCount)
         tvProbes = findViewById(R.id.tvProbes); tvHistory = findViewById(R.id.tvHistory); tvAbout = findViewById(R.id.tvAbout)
+        // About version: dynamic from PackageInfo (never hardcode — v2.14.0 bug showed 2.11.0)
+        try {
+            val vn = packageManager.getPackageInfo(packageName, 0).versionName
+            findViewById<TextView>(R.id.tvAboutVersion).text = "Version $vn"
+        } catch (e: Exception) { }
         tvIntl = findViewById(R.id.tvIntl); tvIsp = findViewById(R.id.tvIsp); tvFilter = findViewById(R.id.tvFilter)
         tvLatency = findViewById(R.id.tvLatency); tvNet = findViewById(R.id.tvNet)
         graph = findViewById(R.id.graph)
