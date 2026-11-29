@@ -14,6 +14,8 @@
     </style>
 
     <!-- Type — Spec §3 (Inter via assets/fonts when added; system sans until then) -->
+    <style name="Text.NetWatch" parent="android:TextAppearance" />
+
     <style name="Text.NetWatch.Title">
         <item name="android:textSize">29sp</item>
         <item name="android:textStyle">bold</item>
