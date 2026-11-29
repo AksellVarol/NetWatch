@@ -16,8 +16,8 @@ android {
         applicationId = "com.aksell.netwatch"
         minSdk = 21
         targetSdk = 34
-        versionCode = 45
-        versionName = "2.13.1"
+        versionCode = 46
+        versionName = "2.14.0"
     }
 
     buildTypes {

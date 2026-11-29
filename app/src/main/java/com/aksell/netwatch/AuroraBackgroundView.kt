@@ -12,10 +12,9 @@ import android.util.AttributeSet
 import android.view.View
 
 /**
- * NetWatch 2026 — Aurora background (Spec §4).
- * 3 radial blobs, blur 52dp, alpha .42/.34/.22 behind content.
- * API 31+: real blur via RenderEffect on this layer only (never on cards).
- * API 21–30: soft radial gradients, no RenderScript dependency.
+ * NetWatch 2026 — Aurora background matching mockup (deep purple/navy).
+ * Violet top, azure mid, mint bottom — subtle, not green-dominant.
+ * API 31+: RenderEffect blur on this layer only. API 21–30: gradients.
  */
 class AuroraBackgroundView @JvmOverloads constructor(
     ctx: Context, attrs: AttributeSet? = null
@@ -35,11 +34,13 @@ class AuroraBackgroundView @JvmOverloads constructor(
         super.onDraw(canvas)
         val w = width; val h = height
         if (w == 0 || h == 0) return
-        canvas.drawColor(Ui.color("#05060A").let { if (Ui.light) Color.parseColor("#EFF2F8") else it })
+        val base = if (Ui.light) Color.parseColor("#EFF2F8") else Color.parseColor("#05060A")
+        canvas.drawColor(base)
         val m = minOf(w, h).toFloat()
-        blob(canvas, w * 0.22f, h * 0.16f, m * 0.62f, Color.argb((0.42f * 255).toInt(), 0x0F, 0xD6, 0xA0))
-        blob(canvas, w * 0.82f, h * 0.38f, m * 0.58f, Color.argb((0.34f * 255).toInt(), 0x5B, 0x8C, 0xFF))
-        blob(canvas, w * 0.50f, h * 0.88f, m * 0.66f, Color.argb((0.22f * 255).toInt(), 0x22, 0xD3, 0xEE))
+        // Mockup: violet glow top-center, azure mid-right, mint bottom (subtle)
+        blob(canvas, w * 0.50f, h * 0.08f, m * 0.70f, Color.argb((0.38f * 255).toInt(), 0x8B, 0x5C, 0xF6))
+        blob(canvas, w * 0.85f, h * 0.42f, m * 0.60f, Color.argb((0.30f * 255).toInt(), 0x5B, 0x8C, 0xFF))
+        blob(canvas, w * 0.15f, h * 0.85f, m * 0.55f, Color.argb((0.20f * 255).toInt(), 0x0F, 0xD6, 0xA0))
     }
 
     private fun blob(canvas: Canvas, cx: Float, cy: Float, r: Float, color: Int) {

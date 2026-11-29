@@ -19,8 +19,8 @@
 </LinearLayout>
 <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_crown" android:contentDescription="@string/desc_crown"/>
 </LinearLayout>
-<!-- Radar hero — v2.11.0 Phase 1 (replaces the GaugeView; GaugeView.kt stays in the tree, unused) -->
-<FrameLayout android:layout_width="280dp" android:layout_height="280dp" android:layout_gravity="center_horizontal" android:layout_marginTop="8dp" android:background="@drawable/bg_radar_glow">
+<!-- NetWatch 2026 hero: GaugeView ring (mockup Overview). Radar kept hidden for logic compat. -->
+<FrameLayout android:id="@+id/radarWrap" android:layout_width="280dp" android:layout_height="280dp" android:layout_gravity="center_horizontal" android:layout_marginTop="8dp" android:background="@drawable/bg_radar_glow" android:visibility="gone">
 <com.aksell.netwatch.RadarView android:id="@+id/radar" android:layout_width="match_parent" android:layout_height="match_parent"/>
 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:layout_marginTop="24dp">
 <ImageView android:id="@+id/ivStatusIcon" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_w_wifi" android:tint="@color/nw_muted" android:contentDescription="@string/desc_status_icon"/>
@@ -29,8 +29,35 @@
 </LinearLayout>
 </FrameLayout>
 <TextView android:id="@+id/tvStatusNet" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="@color/nw_muted" android:textSize="12sp" android:gravity="center" android:layout_marginTop="2dp"/>
-<!-- Stat cards: Ping + Packet Loss (v2.11.1 Phase 1b: sparklines removed) -->
+<!-- 2026 Overview hero card: ring + verdict + 3 stats (mockup) -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_glass" android:padding="18dp" android:layout_marginTop="14dp" android:elevation="6dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NETWORK HEALTH" android:textColor="@color/nw_ink_3" android:textSize="9.5sp" android:textStyle="bold" android:letterSpacing="0.15"/>
+<com.aksell.netwatch.GaugeView android:id="@+id/heroRing" android:layout_width="180dp" android:layout_height="180dp" android:layout_gravity="center_horizontal" android:layout_marginTop="11dp"/>
+<TextView android:id="@+id/verdictTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="11dp" android:text="Everything is fast." android:textColor="@color/nw_ink" android:textSize="27sp" android:textStyle="bold" android:letterSpacing="-0.04"/>
+<TextView android:id="@+id/verdictSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="4dp" android:text="" android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_tile" android:padding="14dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PING" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<TextView android:id="@+id/statPing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/nw_mint_text" android:textSize="23sp" android:textStyle="bold" android:letterSpacing="-0.04"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="stable" android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_tile" android:padding="14dp" android:layout_marginStart="8dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="JITTER" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<TextView android:id="@+id/statJitter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/nw_mint_text" android:textSize="23sp" android:textStyle="bold" android:letterSpacing="-0.04"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="low" android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_tile" android:padding="14dp" android:layout_marginStart="8dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LOSS" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<TextView android:id="@+id/statLoss" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/nw_mint_text" android:textSize="23sp" android:textStyle="bold" android:letterSpacing="-0.04"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="none" android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<com.aksell.netwatch.SegmentedControl android:id="@+id/rangeSeg" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="11dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="LIVE PROBES" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<LinearLayout android:id="@+id/probeList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"/>
+<!-- Stat cards hidden: 2026 hero covers Ping/Jitter/Loss (IDs kept for logic) -->
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp" android:visibility="gone">
 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/home_card_bg" android:padding="14dp" android:elevation="2dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
 <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_w_bolt" android:tint="@color/nw_primary" android:contentDescription="@string/desc_bolt"/>
@@ -161,8 +188,37 @@
 <TextView android:id="@+id/tvProbes" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="@color/nw_text2" android:textSize="13sp" android:layout_marginTop="6dp"/>
 </LinearLayout>
 
-<!-- Gaming (summary, details in GamingActivity) -->
+<!-- Speed Test (2026 mockup) — Tools/Gaming kept below for existing flows -->
 <LinearLayout android:id="@+id/sectionGaming" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SPEED TEST" android:textColor="@color/nw_ink_3" android:textSize="9.5sp" android:textStyle="bold" android:letterSpacing="0.15"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Speed Test" android:textColor="@color/nw_ink" android:textSize="29sp" android:textStyle="bold" android:letterSpacing="-0.035"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@drawable/card_glass" android:padding="18dp" android:layout_marginTop="14dp" android:elevation="6dp">
+<View android:layout_width="11dp" android:layout_height="11dp" android:layout_gravity="center_vertical" android:background="@drawable/pill_healthy"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="11dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tehran · AS1136" android:textColor="@color/nw_ink" android:textSize="12.5sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fastest server · 12 ms" android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:background="@drawable/pill_healthy" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:text="● Healthy" android:textColor="@color/nw_mint_text" android:textSize="9sp" android:textStyle="bold"/>
+</LinearLayout>
+<com.aksell.netwatch.SpeedDialView android:id="@+id/speedDial" android:layout_width="300dp" android:layout_height="300dp" android:layout_gravity="center_horizontal" android:layout_marginTop="14dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="11dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_tile" android:padding="14dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PING" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<TextView android:id="@+id/dialPing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/nw_mint_text" android:textSize="23sp" android:textStyle="bold"/>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_tile" android:padding="14dp" android:layout_marginStart="8dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="JITTER" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<TextView android:id="@+id/dialJitter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/nw_mint_text" android:textSize="23sp" android:textStyle="bold"/>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/card_tile" android:padding="14dp" android:layout_marginStart="8dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LOSS" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<TextView android:id="@+id/dialLoss" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/nw_mint_text" android:textSize="23sp" android:textStyle="bold"/>
+</LinearLayout>
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="LAST 6 TESTS" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<LinearLayout android:id="@+id/lastTests" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"/>
+<Button android:id="@+id/btnStartTest" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="14dp" android:background="@drawable/btn_primary" android:text="Start test" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"/>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/nw_hairline" android:layout_marginTop="18dp" android:layout_marginBottom="18dp"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/nav_tools" android:textColor="@color/nw_text" android:textSize="22sp" android:textStyle="bold"/>
 <Button android:id="@+id/btnToolsNetwork" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/tools_network" android:background="@drawable/btn_secondary" android:textColor="@color/nw_text" android:layout_marginTop="12dp"/>
 <Button android:id="@+id/btnToolsAi" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/tools_ai" android:background="@drawable/btn_secondary" android:textColor="@color/nw_text" android:layout_marginTop="8dp"/>
@@ -205,6 +261,30 @@
 </LinearLayout>
 
 <!-- Settings — mockup v2.3 -->
+<!-- Insights (2026 mockup) -->
+<LinearLayout android:id="@+id/sectionInsights" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INSIGHTS" android:textColor="@color/nw_ink_3" android:textSize="9.5sp" android:textStyle="bold" android:letterSpacing="0.15"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Insights" android:textColor="@color/nw_ink" android:textSize="29sp" android:textStyle="bold" android:letterSpacing="-0.035"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_glass" android:padding="18dp" android:layout_marginTop="14dp" android:elevation="6dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TOP FINDING" android:textColor="@color/nw_ink_3" android:textSize="8.5sp" android:textStyle="bold" android:letterSpacing="0.1"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Peak-hour congestion on AS1136" android:textColor="@color/nw_ink" android:textSize="22sp" android:textStyle="bold" android:letterSpacing="-0.04"/>
+<TextView android:id="@+id/insightDetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="34 → 118 ms between 19:00–22:00. Action: set alert when p95 > 100 ms." android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/card_glass" android:padding="18dp" android:layout_marginTop="11dp" android:elevation="6dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NetWatch assistant" android:textColor="@color/nw_ink" android:textSize="12.5sp" android:textStyle="bold"/>
+<TextView android:id="@+id/assistantText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Your evening latency doubles on weekdays. I can watch this route and alert you before it affects calls." android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="11dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/pill_neutral" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:text="Set alert" android:textColor="@color/nw_ink_2" android:textSize="9sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/pill_neutral" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:text="Watch route" android:textColor="@color/nw_ink_2" android:textSize="9sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/pill_neutral" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:text="Share report" android:textColor="@color/nw_ink_2" android:textSize="9sp" android:textStyle="bold"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:background="@drawable/card_glass_hi" android:padding="18dp" android:layout_marginTop="14dp">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_gravity="center_vertical" android:text="Ask about your network…" android:textColor="@color/nw_ink_2" android:textSize="10.5sp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:text="Send" android:textColor="@color/nw_azure" android:textSize="12.5sp" android:textStyle="bold"/>
+</LinearLayout>
+</LinearLayout>
+
 <LinearLayout android:id="@+id/sectionSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
 <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_nav_gear" android:contentDescription="@string/desc_settings"/>
@@ -322,6 +402,7 @@
 <Button android:id="@+id/navGaming" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp" android:text="@string/nav_tools" android:drawableTop="@drawable/ic_sliders" android:background="@android:color/transparent" android:textColor="@color/nw_ink_2" android:textSize="12sp" android:gravity="center" android:drawablePadding="2dp"/>
 <Button android:id="@+id/navHistory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp" android:text="@string/nav_history" android:drawableTop="@drawable/ic_w_clock" android:background="@android:color/transparent" android:textColor="@color/nw_ink_2" android:textSize="12sp" android:gravity="center" android:drawablePadding="2dp"/>
 <Button android:id="@+id/navLab" android:visibility="gone" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp" android:text="@string/nav_lab" android:drawableTop="@drawable/ic_nav_flask" android:background="@android:color/transparent" android:textColor="@color/nw_ink_2" android:textSize="12sp" android:gravity="center" android:drawablePadding="2dp"/>
+<Button android:id="@+id/navInsights" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp" android:text="Insights" android:drawableTop="@drawable/ic_w_bulb" android:background="@android:color/transparent" android:textColor="@color/nw_ink_2" android:textSize="12sp" android:gravity="center" android:drawablePadding="2dp"/>
 <Button android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp" android:text="@string/nav_settings" android:drawableTop="@drawable/ic_nav_gear" android:background="@android:color/transparent" android:textColor="@color/nw_ink_2" android:textSize="12sp" android:gravity="center" android:drawablePadding="2dp"/>
 </LinearLayout>
 </LinearLayout>

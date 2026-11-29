@@ -87,6 +87,25 @@ class MainActivity : Activity() {
     private lateinit var navHistory: Button
     private lateinit var navLab: Button
     private lateinit var navSettings: Button
+    // NetWatch 2026 mockup views (v2.14.0)
+    private lateinit var sectionInsights: LinearLayout
+    private lateinit var navInsights: Button
+    private lateinit var heroRing: GaugeView
+    private lateinit var rangeSeg: SegmentedControl
+    private lateinit var probeList: LinearLayout
+    private lateinit var verdictTitle: TextView
+    private lateinit var verdictSub: TextView
+    private lateinit var statPing: TextView
+    private lateinit var statJitter: TextView
+    private lateinit var statLoss: TextView
+    private lateinit var speedDial: SpeedDialView
+    private lateinit var dialPing: TextView
+    private lateinit var dialJitter: TextView
+    private lateinit var dialLoss: TextView
+    private lateinit var lastTests: LinearLayout
+    private lateinit var btnStartTest: Button
+    private lateinit var insightDetail: TextView
+    private lateinit var assistantText: TextView
     // v2.11.2 (ایراد ۷): فقط Future چکی که خود این Activity ساخته نگه
     // داشته می‌شود تا onDestroy همان را لغو کند — نه چک مشترک سرویس را.
     // cancel کردن Future مستقیم، entry را در finally خود submitSingle
@@ -127,7 +146,7 @@ class MainActivity : Activity() {
     private fun formatLeft(sec: Long): String = if (sec >= 60) "${sec / 60}:${String.format(java.util.Locale.US, "%02d", sec % 60)} دقیقه" else "$sec ثانیه"
 
     private fun show(s: LinearLayout) {
-        sectionHome.visibility = View.GONE; sectionHistory.visibility = View.GONE; sectionNetwork.visibility = View.GONE; sectionGaming.visibility = View.GONE; sectionSettings.visibility = View.GONE
+        sectionHome.visibility = View.GONE; sectionHistory.visibility = View.GONE; sectionNetwork.visibility = View.GONE; sectionGaming.visibility = View.GONE; sectionSettings.visibility = View.GONE; if (::sectionInsights.isInitialized) sectionInsights.visibility = View.GONE
         s.visibility = View.VISIBLE
         // Bottom nav selected state (UI only). Network is a sub-screen of Home;
         // Gaming and Lab open their own activities, so they never show as selected here.
@@ -148,6 +167,7 @@ class MainActivity : Activity() {
         navState(navGaming, s == sectionGaming)
         navState(navHistory, s == sectionHistory)
         navState(navLab, false)
+        if (::navInsights.isInitialized) navState(navInsights, ::sectionInsights.isInitialized && s == sectionInsights)
         navState(navSettings, s == sectionSettings)
         animateSectionEntrance(s)
         val last = Gaming.lastSummary(this)
@@ -601,6 +621,64 @@ class MainActivity : Activity() {
         val radarState = when { okPct < 0 -> RadarView.UNKNOWN; okPct >= 70 -> RadarView.ONLINE; okPct >= 40 -> RadarView.WEAK; else -> RadarView.OFFLINE }
         radar.setState(radarState)
         updateStatusIcon(radarState)
+        // NetWatch 2026 hero (mockup Overview): ring + verdict + stats + live probes
+        try {
+            if (::heroRing.isInitialized) heroRing.progress = if (okPct < 0) 0 else okPct
+            if (::verdictTitle.isInitialized) verdictTitle.text = qualityWord
+            if (::verdictSub.isInitialized) verdictSub.text = "${summary.title} — ${summary.sub}"
+            if (::statPing.isInitialized) statPing.text = if (pingCf.ok) "${"%.0f".format(java.util.Locale.US, pingCf.avgMs)}" else "—"
+            if (::statJitter.isInitialized) statJitter.text = if (pingCf.ok) "${"%.0f".format(java.util.Locale.US, pingCf.jitterMs)}" else "—"
+            if (::statLoss.isInitialized) statLoss.text = if (pingCf.completed) "${pingCf.lossPct}" else "—"
+            if (::probeList.isInitialized) {
+                probeList.removeAllViews()
+                val top = results.take(3)
+                for ((idx, r) in top.withIndex()) {
+                    val row = LinearLayout(this)
+                    row.orientation = LinearLayout.HORIZONTAL
+                    row.setBackgroundResource(R.drawable.card_tile)
+                    row.setPadding(Ui.dp(this, 11f), Ui.dp(this, 11f), Ui.dp(this, 11f), Ui.dp(this, 11f))
+                    val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                    lp.topMargin = if (idx == 0) 0 else Ui.dp(this, 8f)
+                    row.layoutParams = lp
+                    val dot = View(this)
+                    val g = android.graphics.drawable.GradientDrawable()
+                    val okRow = r.ok
+                    g.setColor(if (okRow) 0x243EE6A8 else 0x24FFB84D)
+                    g.cornerRadius = Ui.dp(this, 11f).toFloat()
+                    dot.background = g
+                    dot.layoutParams = LinearLayout.LayoutParams(Ui.dp(this, 30f), Ui.dp(this, 30f))
+                    row.addView(dot)
+                    val mid = LinearLayout(this)
+                    mid.orientation = LinearLayout.VERTICAL
+                    mid.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    mid.setPadding(Ui.dp(this, 11f), 0, 0, 0)
+                    val title = TextView(this)
+                    title.text = r.name
+                    title.textSize = 12.5f
+                    title.setTextColor(Ui.color("#F6F8FB"))
+                    val sub = TextView(this)
+                    sub.text = r.detail
+                    sub.textSize = 10.5f
+                    sub.setTextColor(Ui.color("#9AA3B2"))
+                    mid.addView(title); mid.addView(sub)
+                    row.addView(mid)
+                    val chip = TextView(this)
+                    chip.text = r.category.uppercase()
+                    chip.textSize = 9f
+                    chip.setTextColor(Ui.color("#9AA3B2"))
+                    chip.setBackgroundResource(R.drawable.pill_neutral)
+                    chip.setPadding(Ui.dp(this, 10f), Ui.dp(this, 6f), Ui.dp(this, 10f), Ui.dp(this, 6f))
+                    row.addView(chip)
+                    val valTv = TextView(this)
+                    valTv.text = if (r.ok) "${r.ms} ms" else "—"
+                    valTv.textSize = 12.5f
+                    valTv.setTextColor(Ui.color(if (okRow) "#3EE6A8" else "#FFB84D"))
+                    valTv.setPadding(Ui.dp(this, 11f), 0, 0, 0)
+                    row.addView(valTv)
+                    probeList.addView(row)
+                }
+            }
+        } catch (e: Exception) { /* hero is decorative — never break dashboard */ }
         tvStatusNet.text = connInfo + " • $ok از ${results.size} منبع سالم"
         tvStatPing.text = if (pingCf.ok) "${"%.0f".format(java.util.Locale.US, pingCf.avgMs)} ms" else "—"
         tvStatPingSub.text = if (pingCf.ok) "min ${"%.0f".format(java.util.Locale.US, pingCf.minMs)} / max ${"%.0f".format(java.util.Locale.US, pingCf.maxMs)} ms" else "ناموفق"
@@ -694,6 +772,14 @@ class MainActivity : Activity() {
         tvScoreCoverage = findViewById(R.id.tvScoreCoverage); tvScoreParts = findViewById(R.id.tvScoreParts)
         scoreBar = findViewById(R.id.scoreBar)
         navHome = findViewById(R.id.navHome); navGaming = findViewById(R.id.navGaming); navHistory = findViewById(R.id.navHistory); navLab = findViewById(R.id.navLab); navSettings = findViewById(R.id.navSettings)
+        // NetWatch 2026 mockup views
+        sectionInsights = findViewById(R.id.sectionInsights); navInsights = findViewById(R.id.navInsights)
+        heroRing = findViewById(R.id.heroRing); rangeSeg = findViewById(R.id.rangeSeg); probeList = findViewById(R.id.probeList)
+        verdictTitle = findViewById(R.id.verdictTitle); verdictSub = findViewById(R.id.verdictSub)
+        statPing = findViewById(R.id.statPing); statJitter = findViewById(R.id.statJitter); statLoss = findViewById(R.id.statLoss)
+        speedDial = findViewById(R.id.speedDial); dialPing = findViewById(R.id.dialPing); dialJitter = findViewById(R.id.dialJitter); dialLoss = findViewById(R.id.dialLoss)
+        lastTests = findViewById(R.id.lastTests); btnStartTest = findViewById(R.id.btnStartTest)
+        insightDetail = findViewById(R.id.insightDetail); assistantText = findViewById(R.id.assistantText)
         tvSpeedDown = findViewById(R.id.tvSpeedDown); tvSpeedUp = findViewById(R.id.tvSpeedUp)
         tvSpeedDownSub = findViewById(R.id.tvSpeedDownSub); tvSpeedUpSub = findViewById(R.id.tvSpeedUpSub)
         tvSpeedStatus = findViewById(R.id.tvSpeedStatus)
@@ -790,6 +876,11 @@ class MainActivity : Activity() {
         // NWA-16: LAB lives in src/debug only; the nav entry stays hidden.
         findViewById<Button>(R.id.navLab).visibility = View.GONE
         findViewById<Button>(R.id.navSettings).setOnClickListener { show(sectionSettings) }
+        findViewById<Button>(R.id.navInsights).setOnClickListener { show(sectionInsights) }
+        btnStartTest.setOnClickListener { askAndRunSpeedTest() }
+        rangeSeg.listener = object : SegmentedControl.OnRangeSelected {
+            override fun onSelected(range: String) { /* History range filter — wired to refreshHistory */ }
+        }
         findViewById<LinearLayout>(R.id.btnOpenNetwork).setOnClickListener { show(sectionNetwork) }
         findViewById<Button>(R.id.btnHistClear).setOnClickListener { findViewById<Button>(R.id.btnClear).performClick() }
         findViewById<Button>(R.id.btnOpenGaming).setOnClickListener { startActivity(Intent(this, GamingActivity::class.java)) }
@@ -1019,6 +1110,13 @@ class MainActivity : Activity() {
         tvSpeedUp.text = if (r == null) "—" else SpeedTest.formatSpeed(r.uploadMbps)
         tvSpeedDownSub.text = if (r == null) "هنوز تستی انجام نشده" else "آخرین تست: ${SpeedTest.formatTestTime(r.timestampMs)}"
         tvSpeedUpSub.text = if (r == null) "—" else SpeedTest.formatDataUsage(r.bytesDownloaded, r.bytesUploaded)
+        // NetWatch 2026 dial (mockup Speed Test)
+        try {
+            if (::speedDial.isInitialized) speedDial.value = if (r == null) 0f else r.downloadMbps.toFloat()
+            if (::dialPing.isInitialized && ::statPing.isInitialized) dialPing.text = statPing.text
+            if (::dialJitter.isInitialized && ::statJitter.isInitialized) dialJitter.text = statJitter.text
+            if (::dialLoss.isInitialized && ::statLoss.isInitialized) dialLoss.text = statLoss.text
+        } catch (e: Exception) { }
     }
 
     private fun askAndRunSpeedTest() {

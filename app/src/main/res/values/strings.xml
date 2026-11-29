@@ -251,7 +251,8 @@
     <string name="desc_widget_chart">نمودار تأخیر، ۶۰ ثانیه اخیر</string>
     <string name="desc_widget_status">وضعیت اتصال</string>
     <string name="ai_paste">📋 چسباندن پاسخ Muse</string>
-    <string name="nav_tools">ابزارها</string>
+    <string name="nav_tools">سرعت</string>
+    <string name="nav_insights">بینش‌ها</string>
     <string name="tools_network">تشخیص شبکه (DNS، MTU، مسیر)</string>
     <string name="tools_ai">دستیار هوشمند</string>
     <string name="settings_theme">ظاهر</string>

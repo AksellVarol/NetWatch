@@ -51,3 +51,11 @@ Until then the app uses system sans.
 - Ring `contentDescription` added; tab icons already labelled
 - Touch targets ≥ 48dp; `fontScale 1.3` safe via existing `maxLines`/`ellipsize`
 - Reduced motion honoured (`ANIMATOR_DURATION_SCALE = 0` → jump to end)
+
+## v2.14.0 — Mockup replica (Overview/Speed/History/Insights)
+
+- Overview hero: GaugeView ring + verdict + Ping/Jitter/Loss + Today/Week/Month + live probes
+- Speed Test section (Tools tab repurposed): server card + SpeedDialView + strip + last tests + Start test
+- Insights section (new tab): top finding + assistant + chips + ask bar
+- Aurora: purple-dominant (mockup) instead of green
+- Nav: Status / Speed / History / Insights / Settings (5 tabs)
