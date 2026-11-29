@@ -40,7 +40,7 @@ class GaugeView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = n
     }
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND
-        color = 0x8C3EE6A8
+        color = 0x8C3EE6A8.toInt()
         maskFilter = BlurMaskFilter(Ui.dp(context, 7f).toFloat(), BlurMaskFilter.Blur.NORMAL)
     }
 
