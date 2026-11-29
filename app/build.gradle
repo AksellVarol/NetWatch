@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.netwatch.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.netwatch.app"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "2026.1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // Zero-dependency: no AndroidX, no Compose, no third-party libs.
+    // Inter font is bundled in assets/fonts/ and loaded via Typeface.createFromAsset (API 21+).
+}
+
+dependencies {
+    // Intentionally empty — framework only.
+}

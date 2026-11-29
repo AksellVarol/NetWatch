@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="22dp">
+
+        <TextView
+            style="@style/Text.NetWatch.Eyebrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="INSIGHTS" />
+
+        <TextView
+            style="@style/Text.NetWatch.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/insights_title" />
+
+        <!-- One hero finding — never three. Spec §6 -->
+        <com.netwatch.app.GlassCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.NetWatch.Micro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TOP FINDING" />
+
+            <TextView
+                style="@style/Text.NetWatch.Hero"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Peak-hour congestion on AS1136" />
+
+            <TextView
+                style="@style/Text.NetWatch.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="34 → 118 ms between 19:00–22:00. Action: set alert when p95 &gt; 100 ms." />
+        </com.netwatch.app.GlassCard>
+
+        <com.netwatch.app.GlassCard
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_marginTop="11dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.NetWatch.Micro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SUPPORTING CHART" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="8dp" />
+        </com.netwatch.app.GlassCard>
+
+        <!-- Inline assistant bubble -->
+        <com.netwatch.app.GlassCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.NetWatch.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NetWatch assistant" />
+
+            <TextView
+                style="@style/Text.NetWatch.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Your evening latency doubles on weekdays. I can watch this route and alert you before it affects calls." />
+        </com.netwatch.app.GlassCard>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:orientation="horizontal">
+
+            <com.netwatch.app.PillView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Set alert" />
+
+            <com.netwatch.app.PillView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Watch route" />
+
+            <com.netwatch.app.PillView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Share report" />
+        </LinearLayout>
+
+        <!-- Ask bar pinned at bottom (inside scroll for simplicity; in production use footer) -->
+        <com.netwatch.app.GlassCard
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Text.NetWatch.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_gravity="center_vertical"
+                android:text="Ask about your network…" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="Send"
+                android:textColor="@color/nw_azure"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </com.netwatch.app.GlassCard>
+    </LinearLayout>
+</ScrollView>

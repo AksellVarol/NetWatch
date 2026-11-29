@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetWatch</string>
+
+    <string name="tab_overview">Overview</string>
+    <string name="tab_speed">Speed</string>
+    <string name="tab_diagnostics">Diagnostics</string>
+    <string name="tab_history">History</string>
+    <string name="tab_insights">Insights</string>
+
+    <string name="overview_title">Overview</string>
+    <string name="overview_eyebrow">NETWORK HEALTH</string>
+    <string name="overview_verdict">Everything is fast.</string>
+    <string name="overview_sub">Your connection is healthy right now.</string>
+
+    <string name="speed_title">Speed Test</string>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="history_title">History</string>
+    <string name="insights_title">Insights</string>
+
+    <string name="health_94">Network health 94 out of 100</string>
+    <string name="see_all_42">See all 42</string>
+    <string name="start_test">Start test</string>
+    <string name="testing">Testing…</string>
+</resources>

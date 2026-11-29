@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetWatch 2026 — Liquid Glass Mockup</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --canvas:#05060A; --surface:rgba(255,255,255,.055); --surface-hi:rgba(255,255,255,.085);
+    --stroke:rgba(255,255,255,.085); --hairline:rgba(255,255,255,.07);
+    --ink:#F6F8FB; --ink2:#9AA3B2; --ink3:#6B7280;
+    --mint:#3EE6A8; --mint-deep:#0FD6A0; --cyan:#22D3EE; --azure:#5B8CFF; --violet:#8B5CF6;
+    --amber:#FFB84D; --rose:#FF6B81;
+    --r-hero:32px; --r-card:28px; --r-tile:22px;
+  }
+  body{background:#0B0D12;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:28px 16px 48px}
+  .top{max-width:420px;width:100%;text-align:center;margin-bottom:20px}
+  .top h1{font-size:22px;font-weight:800;letter-spacing:-.03em}
+  .top p{color:var(--ink2);font-size:13px;margin-top:6px;line-height:1.5}
+  .phone{width:390px;max-width:100%;height:780px;max-height:86vh;background:var(--canvas);border-radius:44px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(52px)}
+  .aurora i:nth-child(1){width:340px;height:340px;left:-60px;top:-40px;background:radial-gradient(circle,rgba(15,214,160,.42),transparent 70%)}
+  .aurora i:nth-child(2){width:320px;height:320px;right:-70px;top:180px;background:radial-gradient(circle,rgba(91,140,255,.34),transparent 70%)}
+  .aurora i:nth-child(3){width:380px;height:380px;left:20px;bottom:-120px;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 70%)}
+  .screen{flex:1;overflow-y:auto;padding:22px 18px 110px;position:relative;z-index:2;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
+  .title{font-size:29px;font-weight:800;letter-spacing:-.035em;margin-top:4px}
+  .card{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--r-card);padding:18px;box-shadow:0 14px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14);margin-top:14px}
+  .hero{text-align:center}
+  .ring-wrap{position:relative;width:180px;height:180px;margin:0 auto}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-num b{font-size:62px;font-weight:800;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}
+  .ring-num span{font-size:10.5px;color:var(--ink2);margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+  .verdict{font-size:27px;font-weight:800;letter-spacing:-.04em;margin-top:11px}
+  .sub{color:var(--ink2);font-size:12px;margin-top:4px}
+  .row{display:flex;gap:8px;margin-top:14px}
+  .tile{flex:1;background:var(--surface);border:1px solid var(--stroke);border-radius:var(--r-tile);padding:14px}
+  .tile .lab{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+  .tile .val{font-size:23px;font-weight:800;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .tile .val small{font-size:10.5px;color:var(--ink3);font-weight:400;margin-left:3px}
+  .tile .foot{font-size:10.5px;color:var(--ink2);margin-top:2px}
+  .good{color:var(--mint)} .warn{color:var(--amber)} .danger{color:var(--rose)}
+  .seg{display:flex;background:rgba(255,255,255,.055);border-radius:999px;padding:4px;margin-top:11px;position:relative}
+  .seg button{flex:1;border:0;background:transparent;color:var(--ink2);font-weight:700;font-size:12.5px;padding:10px;border-radius:999px;cursor:pointer;position:relative;z-index:1}
+  .seg button.on{color:var(--ink);background:rgba(255,255,255,.085)}
+  .micro{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:18px}
+  .probe{display:flex;align-items:center;background:var(--surface);border:1px solid var(--stroke);border-radius:var(--r-tile);padding:11px;margin-top:8px}
+  .dot{width:30px;height:30px;border-radius:11px;flex-shrink:0}
+  .dot.g{background:rgba(62,230,168,.14)} .dot.a{background:rgba(255,184,77,.14)} .dot.r{background:rgba(255,107,129,.14)}
+  .probe .t{flex:1;margin-left:11px;min-width:0}
+  .probe .t b{font-size:12.5px;font-weight:700;display:block}
+  .probe .t span{font-size:10.5px;color:var(--ink2);display:block;margin-top:1px}
+  .chip{font-size:9px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--stroke);color:var(--ink2)}
+  .probe .v{font-size:12.5px;font-weight:800;margin-left:11px;font-variant-numeric:tabular-nums}
+  .seeall{text-align:center;color:var(--azure);font-weight:700;font-size:12.5px;padding:14px;cursor:pointer}
+  .dial-wrap{position:relative;width:300px;height:300px;margin:14px auto 0}
+  .dial-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .dial-num b{font-size:62px;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+  .dial-num span{color:var(--ink2);font-size:12.5px;margin-top:4px}
+  .cta{width:100%;border:1px solid var(--stroke);background:linear-gradient(135deg,var(--azure),var(--violet) 52%,var(--cyan));color:#fff;font-weight:800;font-size:14px;padding:16px;border-radius:999px;margin-top:14px;cursor:pointer}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid}
+  .pill.g{background:rgba(62,230,168,.14);border-color:rgba(62,230,168,.24);color:var(--mint)}
+  .pill.a{background:rgba(255,184,77,.14);border-color:rgba(255,184,77,.24);color:var(--amber)}
+  .pill.n{background:rgba(255,255,255,.055);border-color:var(--stroke);color:var(--ink2)}
+  .score{font-size:34px;font-weight:800;letter-spacing:-.035em;color:var(--mint);margin-top:4px}
+  .heat{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:8px}
+  .heat i{height:18px;border-radius:4px}
+  .tabbar{position:absolute;left:14px;right:14px;bottom:14px;height:64px;background:rgba(255,255,255,.085);border:1px solid var(--stroke);border-radius:26px;display:flex;align-items:center;padding:6px;z-index:5;backdrop-filter:blur(18px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .tabbar button{flex:1;border:0;background:transparent;color:#fff;opacity:.38;padding:10px;border-radius:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;font-weight:700}
+  .tabbar button.on{opacity:1;background:rgba(255,255,255,.12)}
+  .tabbar svg{width:22px;height:22px}
+  .page{display:none;animation:in .32s ease}
+  .page.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .ask{display:flex;align-items:center;gap:10px;background:var(--surface-hi);border:1px solid var(--stroke);border-radius:999px;padding:14px 18px;margin-top:14px}
+  .ask span{flex:1;color:var(--ink2);font-size:12px}
+  .ask b{color:var(--azure);font-size:12.5px}
+  .note{max-width:420px;width:100%;margin-top:16px;color:var(--ink2);font-size:12px;line-height:1.6;text-align:center}
+  .note code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>NetWatch 2026</h1>
+  <p>Liquid Glass + One UI hybrid · Native Android (zero-dependency, minSdk 21) · English UI<br>Tap the floating tab bar to switch screens.</p>
+</div>
+
+<div class="phone" id="phone">
+  <div class="aurora"><i></i><i></i><i></i></div>
+
+  <!-- OVERVIEW -->
+  <div class="screen page on" data-page="0">
+    <div class="eyebrow">Network health</div>
+    <div class="title">Overview</div>
+    <div class="card hero">
+      <div class="ring-wrap">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0FD6A0"/><stop offset=".5" stop-color="#3EE6A8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
+          <circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="11"/>
+          <circle cx="90" cy="90" r="78" fill="none" stroke="url(#hg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="29"/>
+        </svg>
+        <div class="ring-num"><b>94</b><span>Health score</span></div>
+      </div>
+      <div class="verdict">Everything is fast.</div>
+      <div class="sub">Your connection is healthy right now.</div>
+      <div class="row">
+        <div class="tile"><div class="lab">Ping</div><div class="val good">24<small>ms</small></div><div class="foot">stable</div></div>
+        <div class="tile"><div class="lab">Jitter</div><div class="val good">3<small>ms</small></div><div class="foot">low</div></div>
+        <div class="tile"><div class="lab">Loss</div><div class="val good">0<small>%</small></div><div class="foot">none</div></div>
+      </div>
+    </div>
+    <div class="seg" id="seg1"><button class="on">Today</button><button>Week</button><button>Month</button></div>
+    <div class="row">
+      <div class="tile"><div class="lab">Download</div><div class="val good">482<small>Mbps</small></div><div class="foot">Tehran</div></div>
+      <div class="tile"><div class="lab">Upload</div><div class="val">96<small>Mbps</small></div><div class="foot">Tehran</div></div>
+    </div>
+    <div class="micro">Live probes</div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Cloudflare</b><span>1.1.1.1 · Frankfurt</span></div><span class="chip">ICMP</span><span class="v good">18 ms</span></div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Google DNS</b><span>8.8.8.8 · Frankfurt</span></div><span class="chip">ICMP</span><span class="v good">21 ms</span></div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Telegram</b><span>149.154.167.50 · EU</span></div><span class="chip">TCP</span><span class="v good">34 ms</span></div>
+    <div class="seeall">See all 42</div>
+  </div>
+
+  <!-- SPEED -->
+  <div class="screen page" data-page="1">
+    <div class="eyebrow">Speed test</div>
+    <div class="title">Speed Test</div>
+    <div class="card" style="display:flex;align-items:center;gap:11px">
+      <div class="dot g"></div>
+      <div style="flex:1"><b style="font-size:12.5px">Tehran · AS1136</b><div class="sub">Fastest server · 12 ms</div></div>
+      <span class="pill g">● Healthy</span>
+    </div>
+    <div class="dial-wrap">
+      <svg width="300" height="300" viewBox="0 0 300 300">
+        <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0FD6A0"/><stop offset=".5" stop-color="#3EE6A8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
+        <path d="M 40 230 A 120 120 0 1 1 260 230" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M 40 230 A 120 120 0 1 1 260 230" fill="none" stroke="url(#dg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="195"/>
+      </svg>
+      <div class="dial-num"><b id="dialNum">482</b><span>Mbps · download</span></div>
+    </div>
+    <div class="row">
+      <div class="tile"><div class="lab">Ping</div><div class="val good">24<small>ms</small></div><div class="foot">Tehran</div></div>
+      <div class="tile"><div class="lab">Jitter</div><div class="val good">3<small>ms</small></div><div class="foot">low</div></div>
+      <div class="tile"><div class="lab">Loss</div><div class="val good">0<small>%</small></div><div class="foot">none</div></div>
+    </div>
+    <div class="micro">Last 6 tests</div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Tehran · AS1136</b><span>09:41</span></div><span class="chip">TCP</span><span class="v good">482 Mbps</span></div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Tehran · AS1136</b><span>08:12</span></div><span class="chip">TCP</span><span class="v good">461 Mbps</span></div>
+    <div class="probe"><div class="dot a"></div><div class="t"><b>Tehran · AS1136</b><span>Yesterday 21:03</span></div><span class="chip">TCP</span><span class="v warn">398 Mbps</span></div>
+    <button class="cta" id="runBtn">Start test</button>
+  </div>
+
+  <!-- DIAGNOSTICS -->
+  <div class="screen page" data-page="2">
+    <div class="eyebrow">Diagnostics</div>
+    <div class="title">Diagnostics</div>
+    <div class="card">
+      <b style="font-size:12.5px">Network score</b>
+      <div class="score">94 / 100</div>
+      <div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill a">▲ Degraded · 2 warnings</span><span class="pill g">● Healthy</span></div>
+    </div>
+    <div class="probe"><div class="dot a"></div><div class="t"><b>International</b><span>12 probes · 2 warnings</span></div><span class="chip">GROUP</span><span class="v warn">▲ Degraded</span></div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Domestic</b><span>18 probes · all healthy</span></div><span class="chip">GROUP</span><span class="v good">● Healthy</span></div>
+    <div class="probe"><div class="dot a"></div><div class="t"><b>Messengers</b><span>12 probes · 1 warning</span></div><span class="chip">GROUP</span><span class="v warn">▲ Degraded</span></div>
+    <div class="micro">Last run</div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Cloudflare 1.1.1.1</b><span>Frankfurt</span></div><span class="chip">ICMP</span><span class="v good">18 ms</span></div>
+    <div class="probe"><div class="dot a"></div><div class="t"><b>Telegram DC</b><span>EU · 149.154.167.50</span></div><span class="chip">TCP</span><span class="v warn">118 ms</span></div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>WhatsApp</b><span>EU edge</span></div><span class="chip">TCP</span><span class="v good">34 ms</span></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="screen page" data-page="3">
+    <div class="eyebrow">History</div>
+    <div class="title">History</div>
+    <div class="seg"><button class="on">Today</button><button>Week</button><button>Month</button></div>
+    <div class="card">
+      <div class="micro" style="margin-top:0">Latency · 24h</div>
+      <svg width="100%" height="90" viewBox="0 0 320 90" preserveAspectRatio="none" style="margin-top:8px">
+        <path d="M0,60 L30,58 L60,62 L90,55 L120,60 L150,40 L180,45 L210,30 L240,70 L270,65 L300,60 L320,62" fill="none" stroke="#3EE6A8" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="210" cy="30" r="4" fill="#FFB84D"/><circle cx="240" cy="70" r="4" fill="#FF6B81"/>
+      </svg>
+    </div>
+    <div class="row">
+      <div class="tile"><div class="lab">Avg</div><div class="val good">42<small>ms</small></div><div class="foot">24h</div></div>
+      <div class="tile"><div class="lab">P95</div><div class="val warn">118<small>ms</small></div><div class="foot">peak</div></div>
+      <div class="tile"><div class="lab">Uptime</div><div class="val good">99.2<small>%</small></div><div class="foot">7d</div></div>
+    </div>
+    <div class="micro">Reliability · 6 days × 12h</div>
+    <div class="card"><div class="heat" id="heat"></div></div>
+    <div class="micro">Recent tests</div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Tehran · AS1136</b><span>09:41</span></div><span class="chip">TCP</span><span class="v good">482 Mbps</span></div>
+    <div class="probe"><div class="dot g"></div><div class="t"><b>Tehran · AS1136</b><span>08:12</span></div><span class="chip">TCP</span><span class="v good">461 Mbps</span></div>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div class="screen page" data-page="4">
+    <div class="eyebrow">Insights</div>
+    <div class="title">Insights</div>
+    <div class="card">
+      <div class="micro" style="margin-top:0">Top finding</div>
+      <div class="verdict" style="font-size:22px">Peak-hour congestion on AS1136</div>
+      <div class="sub" style="margin-top:8px">34 → 118 ms between 19:00–22:00. Action: set alert when p95 &gt; 100 ms.</div>
+    </div>
+    <div class="card">
+      <div class="micro" style="margin-top:0">Supporting chart</div>
+      <svg width="100%" height="70" viewBox="0 0 320 70" preserveAspectRatio="none" style="margin-top:8px">
+        <path d="M0,50 L40,48 L80,52 L120,30 L160,35 L200,20 L240,55 L280,50 L320,48" fill="none" stroke="#5B8CFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="card">
+      <b style="font-size:12.5px">NetWatch assistant</b>
+      <div class="sub" style="margin-top:4px">Your evening latency doubles on weekdays. I can watch this route and alert you before it affects calls.</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap"><span class="pill n">Set alert</span><span class="pill n">Watch route</span><span class="pill n">Share report</span></div>
+    <div class="ask"><span>Ask about your network…</span><b>Send</b></div>
+  </div>
+
+  <nav class="tabbar" id="tabs">
+    <button class="on" data-i="0"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5 12 3l9 7.5V21h-5v-6H8v6H3z"/></svg>Overview</button>
+    <button data-i="1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-6-6v2l4-4-4-4zM12 10l4.5 4.5-1.4 1.4L12 12.8z"/></svg>Speed</button>
+    <button data-i="2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h4l2-6 4 12 2-6h6v2h-4.5L13 22l-3.5-8H3z"/></svg>Diag</button>
+    <button data-i="3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7zM11 7h2v5h-2z"/></svg>History</button>
+    <button data-i="4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1H9zM12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Insights</button>
+  </nav>
+</div>
+
+<p class="note">Android source: <code>app/src/main/java/com/netwatch/app/</code> · Design tokens: <code>res/values/colors.xml</code> + <code>values-notnight/</code><br>Zero-dependency · minSdk 21 · No AndroidX / Compose · Inter via <code>assets/fonts/</code></p>
+
+<script>
+  const pages=document.querySelectorAll('.page'), tabs=document.querySelectorAll('#tabs button');
+  tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.remove('on'));b.classList.add('on');pages.forEach(p=>p.classList.toggle('on',p.dataset.page===b.dataset.i));});
+  document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
+  const heat=document.getElementById('heat');
+  for(let i=0;i<72;i++){const v=(i*7)%10;const c=v<6?'rgba(62,230,168,.35)':v<8?'rgba(255,184,77,.45)':'rgba(255,107,129,.5)';const d=document.createElement('i');d.style.background=c;heat.appendChild(d);}
+  const btn=document.getElementById('runBtn'), num=document.getElementById('dialNum');
+  btn.onclick=()=>{btn.textContent='Testing…';let v=0;const iv=setInterval(()=>{v+=Math.round(Math.random()*60);if(v>=482){v=482;clearInterval(iv);btn.textContent='Start test';}num.textContent=v;},60);};
+</script>
+</body>
+</html>

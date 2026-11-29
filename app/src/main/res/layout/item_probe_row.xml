@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ProbeRow — Spec §5: dot-square · title+subtitle · method chip · value -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/row_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/card_tile"
+    android:orientation="horizontal"
+    android:padding="11dp"
+    android:minHeight="48dp">
+
+    <View
+        android:id="@+id/row_dot"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/card_tile" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="11dp"
+        android:layout_gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/row_title"
+            style="@style/Text.NetWatch.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cloudflare" />
+
+        <TextView
+            android:id="@+id/row_subtitle"
+            style="@style/Text.NetWatch.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1.1.1.1 · Frankfurt" />
+    </LinearLayout>
+
+    <com.netwatch.app.PillView
+        android:id="@+id/row_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:text="ICMP" />
+
+    <TextView
+        android:id="@+id/row_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="11dp"
+        android:layout_gravity="center_vertical"
+        android:text="18 ms"
+        android:textColor="@color/nw_mint_text"
+        android:textSize="12.5sp"
+        android:textStyle="bold" />
+</LinearLayout>

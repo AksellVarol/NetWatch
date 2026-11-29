@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MetricTile — Spec §5: label · value · unit · footnote. States: default/good/warn/danger -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tile_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/card_tile"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/tile_label"
+        style="@style/Text.NetWatch.Micro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PING" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tile_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="24"
+            android:textColor="@color/nw_ink"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:letterSpacing="-0.04"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/tile_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_gravity="bottom"
+            android:text="ms"
+            android:textColor="@color/nw_ink_3"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tile_footnote"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="stable"
+        android:textColor="@color/nw_ink_2"
+        android:textSize="10.5sp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>

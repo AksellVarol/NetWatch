@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NetWatch 2026 — Dark (default) tokens. Spec §2 -->
+<resources>
+    <color name="nw_canvas">#05060A</color>
+    <color name="nw_surface">#14FFFFFF</color>
+    <color name="nw_surface_hi">#16FFFFFF</color>
+    <color name="nw_stroke">#16FFFFFF</color>
+    <color name="nw_hairline">#12FFFFFF</color>
+    <color name="nw_ink">#F6F8FB</color>
+    <color name="nw_ink_2">#9AA3B2</color>
+    <color name="nw_ink_3">#6B7280</color>
+
+    <color name="nw_mint">#3EE6A8</color>
+    <color name="nw_mint_deep">#0FD6A0</color>
+    <color name="nw_cyan">#22D3EE</color>
+    <color name="nw_azure">#5B8CFF</color>
+    <color name="nw_violet">#8B5CF6</color>
+    <color name="nw_amber">#FFB84D</color>
+    <color name="nw_rose">#FF6B81</color>
+
+    <!-- Text variants (same in dark; light theme uses darker text tokens) -->
+    <color name="nw_mint_text">#3EE6A8</color>
+    <color name="nw_amber_text">#FFB84D</color>
+    <color name="nw_rose_text">#FF6B81</color>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GlassCard — Spec §4 depth recipe: fill + 1dp stroke. Top highlight + shadow applied in code. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#14FFFFFF" />
+    <stroke android:width="1dp" android:color="#16FFFFFF" />
+    <corners android:radius="28dp" />
+</shape>

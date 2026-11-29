@@ -1,264 +1,95 @@
-# NetWatch — مانیتور وضعیت اینترنت ایران
+# NetWatch 2026
 
-اپلیکیشن اندروید (Kotlin) برای بررسی وضعیت اینترنت، تست پینگ و کیفیت اتصال، مانیتورینگ گیمینگ و تشخیص نوع اختلال — با چهار موتور داخلی مستقل: اندازه‌گیری، مانیتورینگ، تحلیل و تاریخچه.
+**Liquid Glass + One UI hybrid · Native Android · Zero-dependency**
 
-> **⚠️ نسخهٔ آزمایشی v2.9.8 (فقط برای تست روی گوشی — نسخهٔ نهایی نیست و هنوز تأیید نشده است)**
->
-> این نسخه فقط برای اجرای تست LAB روی گوشی ساخته شده و جای نسخهٔ اصلی را نمی‌گیرد. نسخهٔ اصلی همچنان **v2.9.7** است (فایل `NetWatch.apk` زیر دست‌نخورده باقی مانده).
->
-> - دانلود مستقیم APK آزمایشی (v2.9.8، versionCode 32):
->
->   [`NetWatch-v2.9.8-test.apk`](https://raw.githubusercontent.com/AksellVarol/NetWatch/main/NetWatch-v2.9.8-test.apk)
->
-> - حجم APK آزمایشی: **3,288,530 بایت**
-> - SHA-256 کامل فایل آزمایشی:
->
->   ```
->   a886d4fd386a2d8b263a9ac52bed30c3fbd97a52df641ff05ac33bdb9783f732
->   ```
->
-> - سورس کامل نسخهٔ آزمایشی ۲.۹.۸ (۷۰ فایل):
->   - [`NetWatch-source-v2.9.8.zip`](https://raw.githubusercontent.com/AksellVarol/NetWatch/main/NetWatch-source-v2.9.8.zip)
->   - [`NetWatch-source-v2.9.8.txt`](https://raw.githubusercontent.com/AksellVarol/NetWatch/main/NetWatch-source-v2.9.8.txt)
->
-> تغییرات ۲.۹.۸ نسبت به ۲.۹.۷: اصلاح اساسی Restore (بازیابی تازهٔ ژورنال در هر Restore + بازبینی فایل جانبی با اثبات کهنه‌بودن پیش از حذف) و جداسازی تست‌های LAB از مانیتور زنده؛ تست JVM: ۱۸۲ از ۱۸۲ PASS. تست روی گوشی هنوز انجام نشده است.
+English UI implementation of the NetWatch 2026 design system (`NetWatch-2026-spec.md`).
+Target: existing native stack — **no AndroidX, no Compose, minSdk 21**.
 
-- **نسخه فعلی: v2.9.7** (versionCode 31) — پکیج `com.aksell.netwatch` — حداقل اندروید ۵.۰ (API 21)، هدف اندروید ۱۴
-- **دانلود مستقیم APK (نسخه ۲.۹.۷):**
+## What this is
 
-  [`NetWatch.apk`](https://raw.githubusercontent.com/AksellVarol/NetWatch/main/NetWatch.apk)
+A complete, buildable Android project implementing the 2026 design:
 
-- حجم APK: **3,280,338 بایت**
-- SHA-256 کامل فایل:
+- **Glass over aurora** — blurred colour field behind translucent surfaces, not flat grey cards
+- **One accent, one alert ramp** — mint→azure for healthy/primary, amber→rose only for problems
+- **Big numbers, tight tracking** — 34/29/27/23sp headlines at −0.03em; body 11–13sp
+- **Floating chrome** — status bar + tab bar are floating glass pills (20dp inset), content scrolls under them
+- **Motion with weight** — springs on ring/needle, 60ms stagger, 320ms sheet transitions
 
-  ```
-  9f75c65cc412880881006a27452ac8bdfde0ee1b2ced7378b2e86ab99cc8caa4
-  ```
+## Screens
 
-- سورس کامل نسخه ۲.۹.۷ (۷۰ فایل، با ساختار پوشه‌ها):
-  - [`NetWatch-source-v2.9.7.zip`](https://raw.githubusercontent.com/AksellVarol/NetWatch/main/NetWatch-source-v2.9.7.zip) — درخت کامل سورس (Kotlin + Manifest + layouts + values + drawable XML)
-  - [`NetWatch-source-v2.9.7.txt`](https://raw.githubusercontent.com/AksellVarol/NetWatch/main/NetWatch-source-v2.9.7.txt) — همه فایل‌ها در یک فایل متنی برای خواندن آنلاین
-
-**وضعیت انتشار:** نسخه ۲.۹.۷ روی GitHub قرار گرفت تا دانلود و تست شود؛ تا وقتی تست روی گوشی تأیید نشده، نسخهٔ نهایی تلقی نمی‌شود.
-
-## قابلیت‌ها
-
-- بررسی ۴۰+ پروب: HTTPS، DoH، DoT واقعی (TLS Handshake به پورت 853 + کوئری DNS روی همان اتصال)، UDP DNS، ICMP Ping، TCP:443، TLS، IPv4/IPv6 — داخلی (آپارات، دیجی‌کالا، دیوار، تلوبیون، ایرنا) و بین‌المللی
-- Network Quality Score با **Coverage Gate ۷۰٪**: اگر پوشش داده کمتر از ۷۰٪ باشد، عدد کل نمایش داده نمی‌شود (Insufficient Data) — مؤلفه ناقص N/A است، نه صفر
-- تاریخچه در **SQLite** (نگهداری ۳۰ روزه، مهاجرت داده قدیمی) با فیلترهای ۲۴ ساعت / ۷ روز / ۳۰ روز روی داده و آمار؛ نمونه ناموفق در نمودار شکاف است، نه صفر
-- مانیتورینگ پس‌زمینه سبک (Foreground Service): فقط ۸ پروب سبک در هر چرخه؛ تست کامل ۴۰+ پروب فقط دستی است
-- Live Ping: یک پینگ واقعی ICMP هر ۵ ثانیه فقط وقتی مانیتورینگ روشن است؛ برچسب Live فقط وقتی Heartbeat سرویس تازه است (۱۵ ثانیه اخیر)
-- مانیتورینگ گیمینگ: پینگ واقعی با باینری سیستمی، Jitter، Packet Loss، Spike و Burst، مقایسه ساعت‌ها و روزها؛ امتیاز گیمینگ بدون Bufferbloat برابر null است (امتیاز فرضی ندارد)؛ Bufferbloat فقط با دکمه خودش و هشدار داده (سقف ۵۰ مگابایت)
-- DNS Benchmark با دورهای قابل تنظیم (۵/۲۰/۵۰)، Median و P95
-- Multi-Host با سه روش ICMP + TCP + DNS برای هر مقصد (برای IP مستقیم، DNS مقدار N/A دارد، نه صفر)
-- تشخیص نوع اختلال (DNS / Gateway / SNI-TLS / مسیر بین‌الملل / مقصد خاص) فقط با شواهد کافی، وگرنه Unknown
-- خروجی CSV/JSON/PDF فارسی، Backup/Restore نسخه‌دار و معتبر (فایل خراب با دلیل رد می‌شود و داده قبلی را از بین نمی‌برد)
-- NETWATCH LAB: تست‌های Unit و Integration داخل خود اپ
-
-## معماری موتورها (نسخه ۲.۷)
-
-| موتور | مسئولیت |
+| Screen | Contents |
 |---|---|
-| NetworkEngine | تنها API اندازه‌گیری (ping ،tcp ،tls ،dot ،dns ،quic ،traceroute) + گارد Single-flight |
-| MonitoringEngine | سیاست زمان‌بندی چرخه و Live Ping (توابع خالص و تست‌پذیر) + گارد Single-flight مشترک Activity و سرویس |
-| AnalyticsEngine | تنها جای امتیاز و آمار (Quality ،Gaming Score ،Burst/Chart Stats ،Bufferbloat Grade) |
-| HistoryEngine | تنها API ذخیره و بازیابی تاریخچه (SQLite) |
+| **Overview** | Hero ring (94) + verdict + 3 stats → Today/Week/Month → download/upload tiles → live probes (top 3, “See all 42”) |
+| **Speed Test** | Server card → 330dp dial (270° arc, number is the needle) → ping/jitter/loss → last-6 → CTA |
+| **Diagnostics** | Score card + warning chips → International / Domestic / Messengers groups → last run probes |
+| **History** | Range chips → latency chart → 3 KPI tiles → reliability heat grid (6×12) → recent tests |
+| **Insights** | One hero finding (cause + measurement + action) → chart → assistant bubble → chips → ask bar |
 
-بدون وابستگی جدید: بدون Coroutines، بدون Room، بدون Chromium، بدون موتور بازی یا هوش مصنوعی. همه عملیات شبکه روی یک Executor مدیریت‌شده (۴ نخ) اجرا می‌شوند؛ هیچ عملیات شبکه‌ای روی Main Thread نیست.
+## Design tokens
 
-## تغییرات نسخه ۲.۹.۵ به ۲.۹.۶
+Dark (default) in `app/src/main/res/values/colors.xml`, light in `values-notnight/colors.xml`:
 
-دو دستور کاربر در یک نسخه: اصلاح LAB + پوشه خروجی، و بازطراحی ویجت. منطق اصلی شبکه و فرمول‌های آماری بدون تغییر؛ هیچ قابلیتی حذف نشده است.
+- `nw_canvas #05060A` · `nw_surface #14FFFFFF` · `nw_surface_hi #16FFFFFF` · `nw_stroke #16FFFFFF`
+- `nw_ink #F6F8FB` · `nw_ink_2 #9AA3B2` · `nw_ink_3 #6B7280`
+- `nw_mint #3EE6A8` · `nw_mint_deep #0FD6A0` · `nw_cyan #22D3EE` · `nw_azure #5B8CFF` · `nw_violet #8B5CF6`
+- `nw_amber #FFB84D` · `nw_rose #FF6B81`
+- Light text variants: `nw_mint_text #0B8F6B` · `nw_amber_text #B45309` · `nw_rose_text #B91C1C`
 
-**بخش اول — LAB به گروه‌های مستقل:** Unit به ۵ گروه (Pure ۶۰ث، History ۹۰ث، Restore-negative ۱۲۰ث، Streaming+Recovery ۱۲۰ث، Large-RAM ۱۸۰ث) و Integration به ۶ گروه (Probes ۹۰ث، TLS/TCP ۳۰ث، IP+DNS ۴۵ث، Traceroute ۶۰ث، Backup/Restore ۶۰ث، Multi-Host+QUIC ۹۰ث) تقسیم شد؛ هر گروه سقف خودش را دارد و نتیجه هر تست بلافاصله ثبت می‌شود، پس تایم‌اوت نتایج کامل‌شده را پاک نمی‌کند و تایم‌اوت همیشه FAIL است. `Lab.unitTests()` فقط یک بار صدا زده می‌شود. ردیف «تشخیص قطعی» دیگر همیشه-درست نیست — سازگاری طبقه‌بندی با شواهد واقعی پروب‌ها بررسی می‌شود. `computeStats` برای ورودی‌های نامعتبر و مرزی سخت شد (NaN/±Inf و منفی نادیده گرفته می‌شوند؛ Loss بین ۰ تا ۱۰۰٪). اجرای مجدد یک تست فقط گروهِ همان تست را دوباره اجرا می‌کند.
+Gradients: `accent 135° #5B8CFF→#8B5CF6→#22D3EE` · `healthy 135° #0FD6A0→#3EE6A8→#22D3EE` · `warning 135° #FFB84D→#FF6B81` · aurora = 3 radial blobs, blur 52dp.
 
-**بخش دوم — پوشه خروجی:** همه خروجی‌های گزارش (PDF/JSON/CSV) در پوشه دائمی `Download/NetWatch/` ذخیره می‌شوند (MediaStore در API 29+ و پوشه عمومی در API 21-28)؛ نام‌ها با تاریخ و ساعت یکتا هستند و فایل قبلی هرگز بازنویسی یا حذف نمی‌شود. بکاپ/ریستور در پوشه خصوصی اپ باقی ماندند. دیالوگ خروجی وضعیت، نام دقیق فایل‌ها، مسیر، دکمه «باز کردن پوشه» و اشتراک‌گذاری PDF/JSON را نشان می‌دهد و علت دقیق خطا را می‌گوید.
+Type: **Inter** (bundled in `assets/fonts/`, loaded via `Typeface.createFromAsset` — a font file is not a dependency). Numerals use `tnum` so live values don’t jitter.
 
-**بخش سوم — ویجت:** Bufferbloat به اندازه‌گیری واقعی Gaming وصل شد (۴ وضعیت: اندازه‌گیری‌نشده / در حال اندازه‌گیری / ناموفق / اندازه‌گیری‌شده با درجه A تا F + Idle/Loaded + زمان)؛ ضربه روی کاشی Bufferbloat تست را در GamingActivity باز می‌کند. نمودار Latency بازطراحی شد (خط پیوسته، نوار قطعی جدا، محور Y پویا، بازه ۶۰ ثانیه زنده) در ویجت و GraphView. پنل Game Profile با LIVE NETWORK STATISTICS جایگزین شد (سرعت لحظه‌ای دانلود/آپلود، DNS و Gateway، IP داخلی/عمومی، نوع اتصال فقط از NetworkCapabilities، مصرف داده).
+## Structure
 
-**تست JVM نسخه ۲.۹.۶: ۱۶۲ از ۱۶۲ PASS (FAIL 0، NOT TESTED 0)** — ۱۳۵ تست LAB (۱۲۰ رگرسیون 2.9.5 + ۱۵ تست جدید: ۱۰ حالت مرزی آمار + ۵ سازگاری طبقه‌بندی) + ۲۷ تست ویجت (فرمت سرعت/حجم، نمایش Bufferbloat، نوار قطعی نمودار)، از صفر اجرا شد. تست‌های On-Device جدید فقط نوشته شده‌اند و اجرا نشده‌اند؛ تست‌های LAB روی گوشی واقعی هنوز NOT TESTED هستند (نصب، Live Ping، ویجت، خروجی MediaStore و اشتراک‌گذاری، Bufferbloat روی گوشی، سرعت‌های لحظه‌ای). **توجه صادقانه:** در شبکه‌ای که DoH را مسدود می‌کند، ردیف «DNS واقعی — DoH» همچنان صادقانه FAIL می‌ماند — این خطا نیست، گزارش درست وضعیت شبکه است.
+```
+app/src/main/java/com/netwatch/app/
+  MainActivity.java          — Activity, FragmentManager, floating chrome, screen-enter motion
+  AuroraBackgroundView.java  — 3 radial blobs; RenderEffect blur on API 31+, gradients on 21–30
+  GlassCard.java             — the one card view (fill + 1dp stroke + specular top edge)
+  GaugeView.java             — HeroRing (11dp stroke, ROUND cap, 3-stop gradient, glow)
+  SpeedDialView.java         — 270° dial, number counts up, arc lags (spring 0.82)
+  FloatingTabBar.java        — 64dp pill, one sliding indicator
+  SegmentedControl.java      — Today/Week/Month, OvershootInterpolator(1.1f) 220ms
+  MetricTileView.java        — label · value · unit · footnote (good/warn/danger)
+  ProbeRowView.java          — dot-square · title+subtitle · chip · value
+  PillView.java              — g/a/r/w pills, 14% fill / 24% border, 9sp/700
+  Ui.java                    — dp/sp, tnum, Inter loader, reduced-motion, press feedback
+  OverviewFragment.java / SpeedTestFragment.java / DiagnosticsFragment.java
+  HistoryFragment.java / InsightsFragment.java
+app/src/main/res/
+  values/colors.xml          — dark tokens
+  values-notnight/colors.xml — light tokens
+  values/themes.xml          — Theme.NetWatch + type styles
+  drawable/card_glass.xml    — GlassCard background
+  layout/                    — 5 screens + item_metric_tile + item_probe_row
+mockup-2026.html             — interactive web preview (open in any browser)
+NetWatch-2026-spec.md        — full design system spec
+```
 
-حجم APK از ۳٬۱۹۴٬۲۵۴ بایت (۲.۹.۵) به ۳٬۲۶۸٬۰۵۰ بایت (۲.۹.۶) رسید: ‎+۷۳٬۷۹۶ بایت (‎+۲٫۳٪) — عمدتاً گروه‌های LAB، ExportHelper و پنل آمار زنده ویجت.
+## Build
 
-## تغییرات نسخه ۲.۹.۶ به ۲.۹.۷
+Open in **Android Studio** (Ladybug+), let Gradle sync, run on API 21+ device/emulator.
+No dependencies to download beyond the Android Gradle Plugin — framework only.
 
-گزارش دو ایراد کاربر در ۲.۹.۶ — فقط اصلاح صحت گزارش‌دهی LAB و چیدمان ویجت؛ بدون قابلیت جدید و بدون تغییر در منطق اصلی اندازه‌گیری شبکه و Backup/Restore.
+```bash
+./gradlew assembleDebug   # APK at app/build/outputs/apk/debug/
+```
 
-**بخش اول — وضعیت گروه‌های LAB در RUN ALL:** علت ریشه‌ای: در RUN ALL بج هر بخش به‌ازای هر گروه تنظیم می‌شد و فقط بج آخرین گروه باقی می‌ماند — اگر آخرین گروه (مثلاً Large-RAM یا Multi-Host+QUIC) Pass می‌شد، کل بخش PASS نشان داده می‌شد حتی وقتی گروه‌های قبلی (مثلاً Restore-negative یا Backup/Restore) FAIL داشتند. حالا بج هر بخش فقط یک بار، از لیست کامل نتایج همان بخش محاسبه می‌شود (`Lab.groupBadge`، خالص و تست‌شده با JVM): هر FAIL یعنی FAIL؛ ترکیب Pass + تست‌نشده یعنی PARTIAL، نه PASS؛ همه تست‌نشده یا لیست خالی یعنی NOT TESTED. پیام پایان RUN ALL هم صادقانه شد (`Lab.runAllSummary`): «همه تست‌ها تمام شد» فقط وقتی گفته می‌شود که همه تست‌ها وضعیت نهایی داشته باشند؛ در غیر این صورت پیام می‌گوید اجرا ناتمام مانده است. خرابی یک بخش دیگر RUN ALL را متوقف نمی‌کند و دکمه همیشه دوباره فعال می‌شود.
+> Inter fonts: drop `Inter-Regular.ttf`, `Inter-SemiBold.ttf`, `Inter-Bold.ttf` into
+> `app/src/main/assets/fonts/`. Until then the app falls back to system sans.
 
-**بخش دوم — چیدمان ویجت:** متن طولانی «Updated … • speed window … • usage since boot» در همان ردیف عنوان LIVE NETWORK STATISTICS جا می‌شد و عنوان را کلمه‌به‌کلمه و حتی حرف‌به‌حرف می‌شکست. حالا عنوان در ردیف خودش است (12sp، حداکثر ۲ خط منطقی) و «Updated» در ردیف جداگانه زیر آن؛ همین جداسازی برای «Latency (Last 60s)» و Min/Avg/Max انجام شد. ارتفاع اعلام‌شده ویجت از 360dp به 780dp رسید (targetCellHeight 12) چون محتوای واقعی حدود 770dp است و در ارتفاع قبلی پایین کارت بریده می‌شد؛ نمودار از 130 به 110dp رسید. برچسب‌های محور زمان نمودار حالا با ثانیه هستند (HH:mm:ss) چون HH:mm در بازه ۶۰ ثانیه‌ای برای اول و آخر یکسان می‌شد؛ نوار Loss هم باند جداگانه با خط جداکننده و برچسب «Loss %» دارد. همین دو اصلاح نمودار در GraphView (داخل اپ) هم اعمال شد.
+## Accessibility (built in)
 
-نکته: ویجتِ از قبل نصب‌شده اندازه خودش را نگه می‌دارد؛ بعد از نصب ۲.۹.۷ ویجت را به‌صورت عمودی بزرگ‌تر کن یا حذف و دوباره اضافه کن تا کل محتوا دیده شود.
+- Every state survives greyscale: colour + icon + text (`● Healthy`, `▲ Degraded`, `✕ Down`)
+- `contentDescription` on ring (“Network health 94 out of 100”) and all tab icons
+- Touch targets ≥ 48dp (visual 38dp, padded hit area)
+- Honours `ANIMATOR_DURATION_SCALE = 0` (reduced motion → jump to end state)
+- Layout survives `fontScale = 1.3` (`maxLines=1` + `ellipsize` on metric tiles)
 
-**تست JVM نسخه ۲.۹.۷: ۱۷۸ از ۱۷۸ PASS (FAIL 0، NOT TESTED 0)** — ۱۵۱ تست LAB (۱۳۵ رگرسیون 2.9.6 + ۱۶ تست جدید: ۶ قانون بج + cross-check گروه‌ها + ۵ خلاصه پایان RUN ALL + ۴ برچسب زمان نمودار) + ۲۷ تست ویجت بدون تغییر، از صفر اجرا شد. تست‌های On-Device روی گوشی واقعی هنوز NOT TESTED هستند (نصب، Live Ping، ویجت روی صفحه اصلی، همه گروه‌های LAB، خروجی، Bufferbloat، سرعت‌های لحظه‌ای).
+## Web preview
 
-حجم APK از ۳٬۲۶۸٬۰۵۰ بایت (۲.۹.۶) به ۳٬۲۸۰٬۳۳۸ بایت (۲.۹.۷) رسید: ‎+۱۲٬۲۸۸ بایت (‎+۰٫۴٪).
+Open `mockup-2026.html` in a browser — same tokens, same 5 screens, floating tab bar works.
 
-## تغییرات نسخه ۲.۹.۴ به ۲.۹.۵
+## License
 
-بهبودهای NETWATCH LAB — رفع دو FAIL گزارش‌شده روی گوشی (Unit تایم‌اوت در RUN ALL و Integration «DNS واقعی» ۰/۳) با اصلاح واقعی، نه تغییر نتیجه. منطق اصلی شبکه، فرمول‌های آماری و ظاهر بقیه اپ تغییر نکرده است.
-
-| فایل | تغییر |
-|---|---|
-| `Lab.kt` | فیلد `durationMs` به `TestResult` اضافه شد (مدت هر تست ثبت می‌شود)؛ `Stats` حالا `median` (وسط، میانگین دو وسط برای تعداد زوج) و `stdDev` (انحراف معیار **جمعیتی**، تقسیم بر n) هم دارد — فرمول P50/P90/P95/P99 بدون تغییر (nearest-rank) و کامنت قدیمی اشتباه (P50=51) اصلاح شد؛ دو خلاصه‌ساز خالص `summarizeDoh` / `summarizeUdp` برای شمارش DoH و UDP بر اساس فیلد `detail` (نه `name`)؛ تاریخچه ساخت‌یافته جدید `LabRun` + `saveRun` / `loadRuns` / `removeRun` (نسخه اپ + زمان + بخش + نتیجه هر تست با مدت؛ ۵ اجرای اخیر نگه داشته می‌شود تا نسخه‌ها مقایسه شوند) — متن قدیمی `save` / `load` برای خروجی JSON+PDF بدون تغییر باقی ماند؛ **۱۷ تست JVM جدید** (Median، StdDev روی داده ثابت، توافق Percentile بین Lab و Gaming روی ۱ تا ۱۰۰، شمارش DoH با detail در برابر name، خلاصه DoH/UDP، پارس JSON در ۶ حالت) |
-| `Probes.kt` | `httpProbe` حالا برای پروب‌های DoH پاسخ JSON را واقعاً Parse می‌کند (`parseDohJson` جدید): فقط Status=0 با Answer غیرخالی و حداقل یک رکورد A (type 1) یعنی Pass — HTTP 200 به‌تنهایی دیگر Pass نیست. خطاها طبقه‌بندی می‌شوند: DNS resolve ناموفق / Timeout / TLS Handshake ناموفق / کد HTTP / خطای Parse. توجه: پارس با Regexهای کوچک نوشته شد، نه org.json — چون org.json در android.jar فقط Stub است و تست‌های JVM با آن اجرا نمی‌شوند؛ همان قواعد Diagnostics.dohIps پیاده شده و با تست JVM اعتبارسنجی شده است |
-| `LabActivity.kt` | **رفع باگ «DNS واقعی»:** ردیف قبلی با `name.contains("DoH")` می‌شمرد ولی نام پروب‌های DoH هیچ‌وقت شامل DoH نیست — همیشه ۰/۳ می‌شد. حالا با detail شمرده می‌شود و نتیجه به دو ردیف جدا تقسیم شد: «DNS واقعی — DoH» (x/3 با دلیل هر ارائه‌دهنده) + «DNS واقعی — UDP» (y/3). **توجه صادقانه:** صفحه اصلی هم با مسیر جداگانه (NetworkEngine.dohIps) DoH را ناموفق نشان می‌دهد، پس اگر شبکه واقعاً DoH را مسدود کرده باشد، این ردیف بعد از اصلاح هم صادقانه FAIL می‌ماند. **رفع تایم‌اوت Unit در RUN ALL:** سقف Unit در RUN ALL از ۶۰ به ۲۴۰ ثانیه رسید (همان دکمه مستقل)؛ همه سقف‌ها حالا از یک رجیستری واحد (`sections`: Unit ۲۴۰، Integration ۱۸۰، Cross ۹۰، Stress ۷۵، Sim ۱۰، Stats ۱۰ ثانیه) می‌آیند تا دوباره از هم جدا نشوند. پاک‌سازی ردیف‌های تست LAB حالا بعد از تایم‌اوت هم بیرون از بخش زمان‌دار اجرا می‌شود (فقط ردیف‌های قابل‌شناسایی تست؛ داده واقعی هرگز حذف نمی‌شود) و تست Round-trip دیگر `deleteSamplesSince` (حذف همه ردیف‌های بعد از یک زمان، شامل نمونه‌های واقعی سرویس) را صدا نمی‌زند — فقط ردیف‌های `source="lab-test"` حذف می‌شوند. **جزئیات هر تست:** روی هر نتیجه بزن تا دیالوگ جزئیات باز شود (نام، وضعیت، مدت، ورودی، مورد انتظار، واقعی، علت دقیق خطا، آخرین اجرا) با دکمه «اجرای مجدد» که همان تست را دوباره اجرا می‌کند؛ نتایج به‌صورت ناموفق‌ها اول، بعد موفق‌ها و بعد تست‌نشده‌ها نمایش داده می‌شوند. **تست‌های جدید On-Device (نوشته‌شده، اجرا‌نشده):** تشخیص تغییر IP عمومی (مقایسه با IP ذخیره‌شده LAB) و تشخیص خطاهای DNS (تمایز NXDOMAIN در برابر Timeout در برابر ID-mismatch) و تست ذخیره/بازیابی تاریخچه ساخت‌یافته. **SKIP به‌جای FAIL:** وقتی اصلاً شبکه نیست، تست‌های اینترنتی Integration/Cross/Stress با دلیل «بدون اینترنت» به‌صورت NOT TESTED ثبت می‌شوند، نه FAIL. **هدر خلاصه LAB:** درصد موفقیت، تعداد PASS/FAIL/SKIP، مدت کل تست‌ها و اجرای قبلی + مقایسه با اجرای قبل‌تر؛ بخش Stats به ۷ تست جدا گسترش یافت (Average، Median، P50/P90/P95/P99، Percentile روی ۱ تا ۱۰۰، Jitter، Packet Loss، Standard Deviation) با ذکر روش Percentile در متن مورد انتظار |
-| `activity_lab.xml` | `TextView` جدید `tvLabSummary` برای هدر خلاصه بالای لیست نتایج؛ زیرنویس به‌روز شد (Unit آفلاین، Integration نیازمند اینترنت) |
-| `AndroidManifest.xml` | versionCode 29 / versionName 2.9.5 |
-
-**روش Percentile (مستند، در همه‌جا یکسان):** nearest-rank — رتبه = `ceil(p/100 × n)` روی داده مرتب‌شده؛ مثلاً روی ۱ تا ۱۰۰: P50=50، P90=90، P95=95، P99=99. همین روش در `Lab.computeStats` و `Gaming.percentile` استفاده می‌شود و توافق آن‌ها با تست JVM بررسی می‌شود.
-
-حجم APK از ۳٬۱۳۲٬۸۱۴ بایت (۲.۹.۴) به ۳٬۱۹۴٬۲۵۴ بایت (۲.۹.۵) رسید: ‎+۶۱٬۴۴۰ بایت (‎+۱٫۹۶٪) — عمدتاً جزئیات LAB، تاریخچه ساخت‌یافته، پارس DoH و اصلاحات کنترل نهایی.
-
-**کنترل نهایی (قبل از انتشار — ۴ اصلاح، بدون تغییر نسخه):**
-
-- **اعتبارسنجی IPv4 در پاسخ DoH (`Probes.kt`):** `parseDohJson` حالا رکورد A را فقط با IP معتبر قبول می‌کند — دقیقاً ۴ اکتت دهدهی ۰ تا ۲۵۵، بدون صفر پیشوند (به‌جز خود «0»)؛ مقدار نامعتبر (مثل 999.1.1.1، «not-an-ip»، 1.2.3، 1.2.3.4.5، خالی، 01.2.3.4) کل پاسخ را با خطای «IP نامعتبر در رکورد A» رد می‌کند. قواعد قبلی (Status=0، Answer غیرخالی، فقط type 1) بدون تغییر باقی ماند. **۷ تست JVM جدید** — هر حالت یک تست جدا.
-- **ماندگاری تاریخچه تست‌ها (`Lab.kt`):** همه نوشتن‌های نتایج تست (`save`، `saveRun`، `removeRun`) از `apply()` به `commit()` همگام تغییر کردند تا بعد از force-kill هم بمانند. `loadRuns` حالا صریحاً بر اساس timestamp واقعی مرتب می‌شود (جدیدترین اول) و سقف ۵ اجرا در `saveRun` جدیدترین ۵ اجرا را نگه می‌دارد. تست on-device ذخیره/بازیابی با بررسی نسخه + نتایج + مدت اضافه شد (نوشته‌شده، اجرا‌نشده).
-- **پاک‌سازی ردیف‌های تست (`LabActivity.kt`):** همه ۵ محل فراخوانی `cleanupLabRows()` بعد از اصلاحات بازبینی و تأیید شد — پس از `runTimed` در `runSection`، در `finally` بخش Unit، در شروع Unit (self-healing)، در `rerunSingle` و در حلقه RUN ALL — و پاک‌سازی در همه خروجی‌ها (تایم‌اوت، خطا، موفقیت) اجرا می‌شود. تست on-device اضافه شد (درج ردیف‌های قابل‌شناسایی، فراخوانی پاک‌سازی، بررسی بازگشت شمارش‌ها — نوشته‌شده، اجرا‌نشده).
-- **اجرای مجدد مستقل (`LabActivity.kt` + `Lab.mergeRerun`):** `rerunSingle` هنوز کل بخش را اجرا می‌کند (تست‌ها Fixture مشترک دارند) ولی فقط همان تست در نمایش (`displayed`) و در ورودی جدید تاریخچه جایگزین می‌شود؛ بقیه نتایج و اجراهای قبلی دست نخورده می‌مانند (اجراهای قدیمی هرگز بازنویسی نمی‌شوند). در صورت تایم‌اوت یا نبود نتیجه تازه، نمایش و تاریخچه کاملاً دست نخورده می‌مانند. تست‌های on-device (ادغام + جایگزینی فقط همان تست) اضافه شد (نوشته‌شده، اجرا‌نشده). **۲ تست JVM جدید** برای `mergeRerun` (جایگزینی فقط همان تست + اضافه‌شدن تست جدید).
-
-**تست JVM نسخه ۲.۹.۵: ۱۲۰ از ۱۲۰ PASS (FAIL 0، NOT TESTED 0)** — دو بار از صفر اجرا شد (حذف `classes/` و کامپایل تازه فایل‌های Lab). ۱۱۱ تست ۲.۹.۵ به‌عنوان رگرسیون حفظ شدند (بدون تغییر) + ۹ تست جدید کنترل نهایی (۷ اعتبارسنجی IPv4، ۲ ادغام re-run). تست‌های On-Device جدید فقط نوشته شده‌اند و اجرا نشده‌اند؛ تست‌های LAB روی گوشی واقعی هنوز NOT TESTED هستند (نصب، Live Ping، ویجت، همه تست‌های LAB، و تست Kill دستی).
-
-**موارد باقی‌مانده مرحله ۲ (بعد از این نسخه، با تأیید جداگانه):** HMAC برای بکاپ‌های جدید (با هشدار پیش از Restore برای بکاپ‌های قدیمی بدون HMAC)، پیام‌های خطای مجزا، و جداسازی تست‌های LAB از داده واقعی کاربر. بخش Connection & ISP هم کار جداگانه‌ای است که هنوز فقط تحلیل علت آن انجام شده و با تأیید جداگانه پیاده می‌شود.
-
-## تغییرات نسخه ۲.۹.۳ به ۲.۹.۴
-
-مرحله ۲ امنیت Restore — فقط دو P0 تأییدشده (P0-1 اتمیک‌بودن Restore، P0-2 سقف حجم + پردازش پس‌زمینه). هیچ قابلیت جدیدی اضافه نشده و ظاهر اپ تغییر نکرده است.
-
-| فایل | تغییر |
-|---|---|
-| `HistoryDb.kt` | نسخه دیتابیس ۱ ← ۲؛ جدول `meta` (نشانگر Migration) در `onCreate` و `onUpgrade`؛ سازنده با نام فایل پارامتری شد تا پایگاه موقت (`netwatch.db.staging`) با همان اسکیما ساخته شود؛ `getDb()` / `getReadDb()` تنها راه گرفتن اتصال‌اند و آخرین اتصال را ثبت می‌کنند تا `closeAndReset()` بتواند بسته‌شدن واقعی آن را اثبات کند؛ `closeStaging()` و بررسی فایل جانبی (`liveSidecarExists`) اضافه شد. Journal Mode برابر DELETE است (هیچ `enableWriteAheadLogging` / WAL در اپ نیست — با grep تأیید شد)، پس بستن آخرین اتصال همان Checkpoint است |
-| `RestoreStream.kt` | **فایل جدید.** Bounded Reader (سقف ۵۰ مگابایت، تکه‌های ۶۴ کیلوبایت، رد پیش از خواندن و حین خواندن)؛ پارسر جریانی `JsonReader` با `setLenient(false)` که مستقیم در پایگاه موقت می‌نویسد (تراکنش‌های ۵٬۰۰۰ ردیفی) و بعد `PRAGMA integrity_check` + شمارش هر جدول را بررسی می‌کند؛ هر ۵۳ بررسی اعتبارسنجی قبلی حفظ شده‌اند — عدد صحیح باید لیترال صحیح باشد (`"1"` قبول؛ `"1.0"`، `"1e3"`، `"01"`، `"+1"`، `"\"1\""` رد)؛ فیلد تکراری در یک آبجکت رد می‌شود (سخت‌گیرانه‌تر از JSONObject)؛ فیلد ناشناخته Skip می‌شود (مثل قبل)؛ JSON ناقص و داده اضافی بعد از آبجکت رد می‌شوند. توابع خالص `readBounded`، `isIntegerLiteral`، `decideRecovery` و `exceedsCap` روی JVM تست‌پذیرند |
-| `History.kt` | **Restore اتمیک (P0-1):** فاز A استریم + اعتبارسنجی + درج در staging (بدون قفل، داده زنده دست نخورده)؛ فاز B با ژورنال دوحالته `STARTED` / `COMMITTED` (با Snapshot همه کلیدهای تنظیماتی که Restore می‌نویسد، با `commit()` همگام) + بستن اتصال + دو Rename اتمیک (`live → ‎.old`، `staging → live`) + نوشتن تنظیمات با `commit()` + `COMMITTED` فقط بعد از همه تغییرات. `STARTED` همیشه یعنی Rollback؛ `COMMITTED` فقط Roll-forward. **Recovery مرکزی:** `ensureRecovered` / `withGate` روی `restoreLock`؛ همه متدهای عمومی History در Gate هستند؛ ترتیب قفل همیشه `restoreLock → dbLock` است. **Migration:** نشانگر در جدول `meta`؛ اگر اجرای قبلی قابل اثبات نباشد، همه ردیف‌های قدیمی درج می‌شوند (بدون Dedup) و Marker در همان تراکنش نوشته می‌شود — **محدودیت مستند:** در پنجره باریک Crash (تراکنش قدیمی Commit شد ولی نوشتن Flag با `apply()` از دست رفت) ممکن است ردیف‌های یکسان تکراری شوند؛ داده معتبر هرگز حذف یا ادغام نمی‌شود. **P0-2:** سقف `RESTORE_MAX_BYTES = 50MB`؛ همه ورودی‌های Restore (فایل محلی، SAF، رشته) از مسیر جریانی می‌گذرند؛ `readBytes()` / `readText()` برای Restore حذف شد. **Hookهای تست:** `testFailRenameStep`، `testFailJournalWrite`، `testParkPoint` (فقط LAB، در Production همیشه null/false) |
-| `NetExecutor.kt` | Pool اختصاصی تک‌نخی `netwatch-restore` + `submitRestore`؛ همه عملیات فایل بکاپ/ریستور/خروجی روی آن اجرا می‌شوند، نه روی Main Thread و نه روی Pool شبکه |
-| `MainActivity.kt` | `ensureRecovered` در اولین خط `onCreate`؛ بکاپ/ریستور/خروجی PDF و SAF روی Executor اختصاصی (با Toast نتیجه)؛ `dns_rounds` و `alerts_on` از طریق `History` خوانده/نوشته می‌شوند؛ دکمه Restore حالا دلیل دقیق شکست را نشان می‌دهد (به‌جای «پشتیبانی پیدا نشد» برای هر خطا) |
-| `MonitorService.kt` | `ensureRecovered` در اولین خط `onCreate`؛ `last_pct` و `alerts_on` از طریق `History` |
-| `NetWatchWidget.kt` | `ensureRecovered` در ابتدای `updateOne` (هم `onUpdate` و هم `refreshAll` را پوشش می‌دهد) |
-| `GamingActivity.kt`، `LabActivity.kt` | `ensureRecovered` در اولین خط `onCreate`؛ دو دسترسی مستقیم LabActivity به دیتابیس (`HistoryDb.get(...)`) به `getDb()` تغییر کردند و در `withGate` قرار گرفتند؛ تست >۵۰۰۰ ردیف بازسازی شد (تراکنش Rollback دیگر ممکن نیست چون Restore فایل دیتابیس را جایگزین می‌کند — ردیف‌های تست حالا در یک تراکنش Commitشده درج و صریحاً با source/ms/loss حذف می‌شوند)؛ مهلت Unit از ۶۰ به ۲۴۰ ثانیه رسید (تست بکاپ بزرگ) |
-| `Advanced.kt`، `Quality.kt`، `Gaming.kt` | `last_ip`، `last_fingerprint` و پنج متد تنظیمات گیمینگ از طریق `History` (در Gate) خوانده/نوشته می‌شوند |
-| `Lab.kt` | ۳۴ تست JVM جدید (۵ Bounded Reader، ۱۶ لیترال صحیح، ۸ جدول تصمیم Recovery، ۴ سقف حجم، ۱ ثابت سقف) — مجموع JVM به ۹۴ تست رسید |
-| `LabActivity.kt` | تست‌های On-Device جدید (نوشته‌شده، **اجرا‌نشده**): Fixture Suite پارسر جریانی (۲۴ فیکسچر، فقط روی staging)، تزریق خطای Rename اول/دوم و نوشتن ژورنال، رد فایل بیش از سقف (با سقف کوچک تست)، توقف و ادامه Parse، شبیه‌سازی Crash بین دو Rename (بازیابی واقعی با ژورنال STARTED + ‎.old)، Migration با رکوردهای یکسان، بکاپ بزرگ ~۲۹ مگابایت با اندازه‌گیری Heap/PSS، و یک ورودی NOT TESTED برای Kill Test دستی (Force-Stop وسط Restore) |
-| `AndroidManifest.xml` | versionCode 28 / versionName 2.9.4 |
-
-حجم APK از ۳٬۰۰۵٬۸۳۸ بایت (۲.۹.۳) به ۳٬۱۳۲٬۸۱۴ بایت (۲.۹.۴) رسید: ‎+۱۲۶٬۹۷۶ بایت (‎+۴٫۲٪) — عمدتاً پارسر جریانی و منطق ژورنال/بازیابی.
-
-**تست JVM نسخه ۲.۹.۴: ۹۴ از ۹۴ PASS (FAIL 0، NOT TESTED 0)** — ۶۰ تست قبلی به‌عنوان رگرسیون حفظ شدند (بدون تغییر) + ۳۴ تست جدید. تست‌های On-Device جدید فقط نوشته شده‌اند و اجرا نشده‌اند؛ تست‌های LAB روی گوشی واقعی هنوز NOT TESTED هستند (نصب، Live Ping، ویجت، همه تست‌های LAB، و تست Kill دستی).
-
-**محدودیت مستند Migration (اولویت حفظ داده):** اگر Migration قدیمی تراکنش خود را Commit کرده باشد ولی نوشتن Flag آن با `apply()` در پنجره Crash از دست رفته باشد، Migration جدید نمی‌تواند اجرای قبلی را اثبات کند و برای اینکه داده‌ای از دست نرود، همه ردیف‌های قدیمی را دوباره درج می‌کند. در این حالت باریک، ردیف‌هایی با محتوای کاملاً یکسان تکراری می‌شوند. این ردیف‌ها اندازه‌گیری‌های یکسان‌اند و به‌عنوان بهای هرگز از دست نرفتن داده پذیرفته شده‌اند. Migration هیچ داده معتبری را حذف یا ادغام نمی‌کند.
-
-**موارد باقی‌مانده مرحله ۲ (بعد از این نسخه، با تأیید جداگانه):** HMAC برای بکاپ‌های جدید (با هشدار پیش از Restore برای بکاپ‌های قدیمی بدون HMAC)، پیام‌های خطای مجزا، و جداسازی تست‌های LAB از داده واقعی کاربر.
-
-## تغییرات نسخه ۲.۹.۲ به ۲.۹.۳
-
-| فایل | تغییر |
-|---|---|
-| `History.kt` | اعتبارسنجی نوع واقعی برای آخرین فیلدهای باقی‌مانده Restore: `version` حالا با `isInt` بررسی می‌شود — چون `restoreFromJson` آن را با `optInt` می‌خواند و `optInt` رشته `"1"` را به‌عنوان عدد ۱ می‌پذیرد؛ و ۷ فیلد متنی سطح بالا (`log` ،`timeline` ،`hourly` ،`blackbox` ،`gaming_log` ،`gaming_matches` ،`spikes`) حالا با `isStr` بررسی می‌شوند — چون بعد از تراکنش با `optString` در SharedPreferences ذخیره می‌شدند و `optString` عدد و آبجکت را بی‌صدا با `toString()` به رشته تبدیل می‌کند. نبودن فیلد یعنی پیش‌فرض (رفتار قبلی حفظ شد)؛ فیلد حاضر با نوع اشتباه پیش از هر تغییر دیتابیس یا تنظیمات رد می‌شود. حالا `validateRestoreJson` در مجموع ۵۳ بررسی `checkType` دارد و هیچ Getterای در آن نیست |
-| `LabActivity.kt` | ۹ تست منفی جدید On-Device (نوشته‌شده، اجرا‌نشده): `version` به‌صورت String `"1"`، `version` به‌صورت Boolean، `log` عددی، `timeline` آبجکت، `hourly` عددی، `blackbox` بولین، `gaming_log` عددی، `gaming_matches` آبجکت، `spikes` عددی — هر کدام جداگانه بررسی می‌کند که restore با خطای دقیقِ نام فیلد (یعنی اعتبارسنجی پیش از تراکنش) رد شود و دیتابیس، تنظیمات اصلی و تنظیمات گیمینگ قبلی سالم بمانند (مقایسه مقدار همان فیلد قبل و بعد) |
-| `AndroidManifest.xml` | versionCode 27 / versionName 2.9.3 |
-
-حجم APK از ۲٬۹۹۷٬۶۴۶ بایت (۲.۹.۲) به ۳٬۰۰۵٬۸۳۸ بایت (۲.۹.۳) رسید: ‎+۸٬۱۹۲ بایت (‎+۰٫۲۷٪).
-
-**تست JVM نسخه ۲.۹.۳: ۶۰ از ۶۰ PASS (FAIL 0، NOT TESTED 0)** — همان ۶۰ تست قبلی، بدون تست جدید JVM (اعتبارسنجی Restore روی JVM قابل اجرا نیست چون org.json در android.jar فقط Stub است؛ تست‌های منفی جدید فقط روی گوشی قابل اجرا هستند و اجرا نشده‌اند). تست Race در ۲.۹.۲ با کد v2.9 Fail و با اصلاح Pass شد.
-
-## تغییرات نسخه ۲.۹.۱ به ۲.۹.۲
-
-| فایل | تغییر |
-|---|---|
-| `NetworkEngine.kt` | ایزوله‌سازی تست Race: متغیر `testGateKey` اضافه شد — gate فقط برای Callableای که key آن با `testGateKey` برابر است فعال می‌شود؛ هر Callable دیگر (بررسی پس‌زمینه، سرویس، Live Ping) gate را کاملاً رد می‌کند: نه سیگنال تست را فعال می‌کند و نه در gate معطل می‌شود. Hookها فقط در `Lab.kt` (تست LAB) نوشته می‌شوند و هیچ مسیر اجرایی دیگری در کد آن‌ها را فعال نمی‌کند؛ مقدار پیش‌فرض هر سه null است و Callable بدون gate هیچ هزینه‌ای نمی‌پردازد |
-| `Lab.kt` | تست Race به‌روز شد: gate را با `testGateKey` می‌بندد و در `finally` هر سه Hook را پاک می‌کند؛ یک فاز ایزوله‌سازی اضافه شد: در حالی که Callable مربوط به gateKey در gate متوقف است، یک Callable با key متفاوت باید آزادانه اجرا شود (اثبات می‌کند بررسی پس‌زمینه نه تست را به‌اشتباه عبور می‌دهد و نه خودش معطل می‌شود). تست با کد v2.9 (بدون بررسی مالکیت) اجرا و **Fail** شد — یعنی تست واقعاً باگ را می‌گیرد؛ با اصلاح ۶۰/۶۰ PASS است |
-| `History.kt` | اعتبارسنجی نوع واقعی در همه بخش‌های Restore: دیگر هیچ Getterای مثل `getLong`/`getInt`/`getDouble`/`optDouble` در `validateRestoreJson` نیست (صفر Getter — ۴۵ بررسی `checkType`)، چون آن Getterها رشته عددی `"123"` را به‌عنوان عدد می‌پذیرند و Double را کوتاه می‌کنند. حالا `isInt` (فقط Int/Long) برای فیلدهای عدد صحیح، `isNum` (هر Number) برای فیلدهای Double، `isBool` و `isStr` برای بقیه — در همه بخش‌ها: samples، ping_points، loss_points، gaming_sessions (شامل samples داخلی)، settings و last_check. نبودن فیلد اختیاری یعنی پیش‌فرض؛ null فقط برای `score` و `score_total` معتبر است (بکاپ دقیقاً همان‌جا null می‌نویسد) و در بقیه فیلدها nullِ حاضر رد می‌شود. هیچ داده‌ای پیش از تکمیل اعتبارسنجی وارد تراکنش نمی‌شود |
-| `LabActivity.kt` | ۶ تست منفی جدید On-Device (نوشته‌شده، اجرا‌نشده): عدد به‌شکل String در `samples.time`، Boolean به‌جای عدد در `samples.ok`، عدد به‌شکل String در فیلد اختیاری `samples.avg_ms`، عدد به‌شکل String در `ping_points.ms`، String به‌جای Boolean در `settings.live_ping`، Boolean به‌جای عدد در `settings.interval_sec` — هر کدام جداگانه بررسی می‌کند که restore با خطای دقیقِ «فیلد …» (یعنی اعتبارسنجی پیش از تراکنش) رد شود و داده + تنظیمات قبلی سالم بمانند |
-| `AndroidManifest.xml` | versionCode 26 / versionName 2.9.2 |
-
-حجم APK از ۲٬۹۸۹٬۴۵۴ بایت (۲.۹.۱) به ۲٬۹۹۷٬۶۴۶ بایت (۲.۹.۲) رسید: ‎+۸٬۱۹۲ بایت (‎+۰٫۲۷٪).
-
-## تغییرات نسخه ۲.۹ به ۲.۹.۱
-
-| فایل | تغییر |
-|---|---|
-| `NetworkEngine.kt` | رفع Race لغو وظیفه QUEUED: در Callable، انتقال QUEUED به RUNNING فقط وقتی انجام می‌شود که Entry هنوز همان ورودی ثبت‌شده برای key باشد (`inFlight[key] === entry`) — بررسی مالکیت با همان قفل Entry که `cancelSingle` برای حذف استفاده می‌کند سریال می‌شود، پس دقیقاً یکی از آن دو برنده می‌شود؛ Callable لغوشده هرگز `task()` را اجرا نمی‌کند. دو Hook فقط-برای-تست (`testPreRunGate` ،`testCallableEntered`) اضافه شد تا تست Race بتواند دقیقاً همان درهم‌تنیدگی را وادار کند؛ در کد Production هرگز تنظیم نمی‌شوند و وقتی null هستند هیچ هزینه‌ای ندارند |
-| `History.kt` | اعتبارسنجی Restore کامل شد: حالا `settings` و `last_check` هم **پیش از شروع تراکنش** اعتبارسنجی می‌شوند (در ۲.۹ فقط ردیف‌های جدول بررسی می‌شدند و `settings` رشته یا `score_total` خراب بعد از پاک‌سازی داده‌ها خطا می‌داد). نوع واقعی هر فیلد بررسی می‌شود (عدد، Boolean، String — چون `optInt`/`optBoolean` نوع اشتباه را بی‌صدا به مقدار پیش‌فرض تبدیل می‌کنند): `settings` باید آبجکت باشد با فیلدهای عددی/بولین/رشته‌ای معتبر؛ `last_check` باید آبجکت باشد و `score_total` عدد یا null باشد؛ `score` هر جلسه Gaming عدد یا null باشد و بقیه فیلدهای جلسه هم نوع معتبر داشته باشند. فایل خراب در هر بخش با خطای دقیق رد می‌شود و دیتابیس و تنظیمات قبلی اصلاً لمس نمی‌شوند |
-| `Lab.kt` | تست قطعی Race لغو QUEUED با gate (۶۰ تست) + اصلاح تست Cancellation (قبل از لغو صبر می‌کند تا وظیفه واقعاً شروع شده باشد — لغو وظیفه‌ای که هنوز شروع نشده، interrupt ندارد و این درست است، نه Fail). تست Race با کد v2.9 (بدون بررسی مالکیت) اجرا و **Fail** شد — یعنی تست واقعاً باگ را می‌گیرد؛ با اصلاح ۶۰/۶۰ PASS است |
-| `LabActivity.kt` | ۵ تست جدید On-Device (نوشته‌شده، اجرا‌نشده): settings رشته، فیلد settings با نوع اشتباه، last_check رشته، score_total خراب، gaming session با score خراب — هر کدام جداگانه بررسی می‌کنند که restore رد شود و داده + تنظیمات قبلی سالم بمانند |
-| `AndroidManifest.xml` | versionCode 25 / versionName 2.9.1 |
-
-حجم APK از ۲٬۹۷۷٬۱۶۶ بایت (۲.۹) به ۲٬۹۸۹٬۴۵۴ بایت (۲.۹.۱) رسید: ‎+۱۲٬۲۸۸ بایت (‎+۰٫۴۱٪).
-
-## تغییرات نسخه ۲.۸ به ۲.۹
-
-| فایل | تغییر |
-|---|---|
-| `NetworkEngine.kt` | ماشین وضعیت **QUEUED / RUNNING / DONE** برای گارد Single-flight: وظیفه در حال اجرا مالکیت key را تا پایان واقعی (finally) حفظ می‌کند؛ لغو (Cancel) دیگر ورودی را زودتر آزاد نمی‌کند، پس بعد از لغو هیچ اجرای هم‌زمانی با همان key ممکن نیست؛ وظیفه صف‌شده (QUEUED) با لغو بدون نشت حذف می‌شود؛ `isRunning` در حین wind-down بعد از لغو هم true برمی‌گرداند (در ۲.۸ بعد از لغو دروغ می‌گفت، چون `FutureTask.isDone()` بلافاصله true می‌شود) |
-| `MainActivity.kt` | رفتار جدید دکمه Check (توافق‌شده): زدن دوباره دکمه، بررسی قبلی را لغو می‌کند ولی شروع فوری ندارد — تا وقتی بررسی قبلی واقعاً تمام نشده، پیام «در حال توقف بررسی قبلی — لحظه‌ای دیگر دوباره بزن» نشان داده می‌شود؛ با ضربه بعدی بررسی شروع می‌شود |
-| `History.kt` | رفع قطعی سقف ۵۰۰۰ رکورد: `samplesFull` بدون LIMIT (بکاپ/Export همه ردیف‌های معتبر را می‌گیرند)؛ `samplesInRange` فیلتر زمانی را در خود SQL اعمال می‌کند و جدیدترین ۵۰۰۰ ردیف بازه را برمی‌گرداند (ترتیب نهایی ASC برای نمودار)؛ `pingPoints` و `lossPoints` همین الگو را دارند (پارامتر limit، صفر یعنی بدون سقف برای بکاپ)؛ `lossHistory` جدیدترین ۶۰ مقدار را برمی‌گرداند (قبلاً قدیمی‌ترین ۶۰ را می‌داد)؛ `gamingSessionsAll` بدون سقف فقط برای بکاپ؛ `restoreFromJson` حالا **همه ردیف‌ها را پیش از شروع تراکنش اعتبارسنجی می‌کند** — فایل با یک ردیف خراب با خطای دقیق رد می‌شود و پایگاه داده اصلاً لمس نمی‌شود (تراکنش اتمیک با rollback هم مثل قبل حفظ شده است) |
-| `Probes.kt` | `tcpProbe` با `Socket().use` — سوکت در همه مسیرها (موفق، ناموفق، Timeout، Exception) بسته می‌شود، نه فقط بعد از اتصال موفق |
-| `Diagnostics.kt` | `tcpTime` و `quicUdp` با `use` — همان اصلاح؛ در `quicUdp` سوراخ باریک `getByName`/`send` قبل از try داخلی هم بسته شد. نکته صادقانه: آزمایش تجربی روی JDK 17 نشان داد connect ناموفق، FD را می‌بندد (۲۰۰۰ پروب ناموفق → رشد FD صفر)؛ پس این اصلاح «سخت‌افزاری کردن مدیریت منابع» است، نه رفع یک نشت اثبات‌شده روی JDK |
-| `Lab.kt` | ۳ تست جدید JVM (۵۹ تست) + به‌روزرسانی ۲ تست قبلی (Single-flight و Cancellation) برای معنای جدید لغو |
-| `LabActivity.kt` | ۴ تست جدید On-Device (نوشته‌شده، اجرا‌نشده): ۶۰۰۰ نمونه + ۶۰۰۰ نقطه پینگ با Timestamp ثابت، Backup/Restore با بیش از ۵۰۰۰ رکورد، و Restore با یک ردیف خراب — همه داخل یک تراکنش که Rollback می‌شود، پس ردیف‌های تست هرگز وارد تاریخچه واقعی کاربر نمی‌شوند |
-| `AndroidManifest.xml` | versionCode 24 / versionName 2.9 |
-
-حجم APK از ۲٬۹۵۶٬۶۸۶ بایت (۲.۸) به ۲٬۹۷۷٬۱۶۶ بایت (۲.۹) رسید: ‎+۲۰٬۴۸۰ بایت (‎+۰٫۶۹٪).
-
-**نکته صادقانه درباره راه‌اندازی مجدد با دکمه Check (تغییر در ۲.۹):** در نسخه‌های قبل، زدن دوباره دکمه Check بررسی قبلی را لغو و بلافاصله بررسی جدید را شروع می‌کرد — ولی این کار در عمل باعث می‌شد دو بررسی با یک key هم‌زمان اجرا شوند (باگ اثبات‌شده در بازبینی ۲.۸). از ۲.۹، بعد از لغو باید صبر کرد تا بررسی قبلی واقعاً تمام شود (معمولاً چند ثانیه؛ همه قدم‌های بررسی تایم‌اوت محدود دارند) و بعد با یک ضربه دیگر بررسی شروع می‌شود. گارد مشترک همچنان جلوی اجرای هم‌زمان دو بررسی مستقل را می‌گیرد.
-
-## تغییرات نسخه ۲.۷ به ۲.۸
-
-| فایل | تغییر |
-|---|---|
-| `History.kt` | enum جدید `HistoryRange` (مدت هر بازه فقط به میلی‌ثانیه، یک منبع حقیقت) + مستندسازی `samples()` به‌عنوان سازگاری قدیمی (فقط Triple، بدون Ping/Jitter/Loss) |
-| `MainActivity.kt` | `refreshHistory(HistoryRange)` — رفع باگ فیلتر: «۷ روز» قبلاً فقط ۷ ساعت و «۳۰ روز» فقط ۳۰ ساعت نشان می‌داد؛ حذف پرچم محلی `checking` و استفاده از گارد مشترک |
-| `Probes.kt` | `runAll`/`runLight` دیگر Pool تازه نمی‌سازند؛ همه پروب‌ها روی NetExecutor مشترک با مهلت مشترک و لغو واقعی اجرا می‌شوند |
-| `NetworkEngine.kt` | `submitSingle` بازنویسی شد (FutureTask + putIfAbsent): ثبت اتمی، حذف امن، برگرداندن `Future?` به‌جای Boolean؛ `cancelSingle` اول ورودی را حذف می‌کند |
-| `MonitoringEngine.kt` | گارد واحد برای همه مسیرها (دستی، خودکار، سرویس) از طریق `submitSingle`؛ حذف AtomicBooleanهای جدا |
-| `MonitorService.kt` | چرخه پس‌زمینه و Live Ping از همان گارد مشترک استفاده می‌کنند؛ حذف `finally` دستی |
-| `Lab.kt` | ۷ تست جدید (۵۶ تست) + بازنویسی تست‌های Single-flight برای API جدید |
-| `LabActivity.kt` | تست On-Device فیلتر بازه با Timestamp ثابت (۴ ردیف) |
-| `AndroidManifest.xml` | versionCode 23 / versionName 2.8 |
-
-حجم APK از ۲٬۹۴۰٬۳۰۲ بایت (۲.۷) به ۲٬۹۵۶٬۶۸۶ بایت (۲.۸) رسید: ‎+۱۶٬۳۸۴ بایت (‎+۰٫۵۵٪).
-
-## تغییرات نسخه ۲.۶ به ۲.۷
-
-| فایل | تغییر |
-|---|---|
-| `NetworkEngine.kt` (جدید) | موتور اندازه‌گیری + Single-flight؛ جلوگیری از اجرای تکراری و قاطی‌شدن ICMP با TCP |
-| `MonitoringEngine.kt` (جدید) | موتور زمان‌بندی + گاردها؛ یک منبع حقیقت برای «چه وقت اجرا شود» |
-| `AnalyticsEngine.kt` (جدید) | موتور امتیاز و آمار؛ یک‌جا شدن امتیازها و آمارها |
-| `HistoryEngine.kt` (جدید) | موتور تاریخچه؛ یک فراخوانی برای ثبت هر بررسی |
-| `Gaming.kt` | دانلود Bufferbloat از Thread خام به Executor مدیریت‌شده (قابل لغو) |
-| `GamingActivity.kt` ،`MainActivity.kt` ،`MonitorService.kt` ،`NetWatchWidget.kt` ،`LabActivity.kt` | همه فراخوانی‌ها از طریق موتورها؛ `busy` سرویس به گارد `MonitoringEngine` منتقل شد |
-| `NetExecutor.kt` | ساخت Handler اصلی Lazy شد (تست‌های JVM می‌توانند از Pool استفاده کنند) |
-| `Lab.kt` | ۸ تست جدید موتورها |
-| `AndroidManifest.xml` | versionCode 22 / versionName 2.7 |
-
-حجم APK از ۲٬۹۲۳٬۹۱۸ بایت (۲.۶) به ۲٬۹۴۰٬۳۰۲ بایت (۲.۷) رسید: ‎+۱۶٬۳۸۴ بایت (‎+۰٫۵۶٪) — فقط چهار فایل نازک موتور.
-
-## گزارش تست
-
-**تست‌های Unit روی JVM: ۶۰ از ۶۰ PASS (FAIL 0، NOT TESTED 0)** — شامل ۵۹ تست نسخه ۲.۹ و ۱ تست Race نسخه ۲.۹.۲ (به‌روز شده با gate محدود به key و فاز ایزوله‌سازی: Callable مربوط به gateKey در gate متوقف شد، یک Callable دیگر با key متفاوت آزادانه اجرا شد، cancel ورودی را حذف کرد، بعد از بازشدن gate، task اجرا نشد). این تست با کد v2.9 (بدون بررسی مالکیت — gate محدود به key حفظ شده بود) اجرا شد و **Fail** شد (۵۹/۶۰ — فقط همین تست)، پس واقعاً باگ را می‌گیرد؛ با اصلاح ۶۰/۶۰ PASS است. تست Cancellation در ۲.۹.۱ اصلاح شد: قبل از لغو صبر می‌کند تا وظیفه واقعاً شروع شده باشد. تست Unit جایگزین تست واقعی شبکه نیست.
-
-نکته: تست چرخه‌ها در JVM پروب‌ها را با شبکه واقعی اجرا می‌کند، ولی در این محیط سندباکس پروب‌ها سریع ناموفق می‌شوند؛ آن‌چه تست می‌سنجد فقط تعداد نخ‌هاست، نه موفقیت پروب‌ها — و نتیجه آن PASS است.
-
-**تست‌های On-Device (روی گوشی واقعی): NOT TESTED — صادقانه اعلام می‌شود.** موارد زیر روی دستگاه واقعی اجرا نشده‌اند و نباید به‌عنوان تست‌شده تلقی شوند:
-
-- نصب APK روی گوشی کاربر؛ Live Ping روی گوشی؛ به‌روزرسانی ویجت روی لانچر واقعی
-- همه تست‌های On-Device در LAB (History Round-trip، Backup Round-trip، Corrupt Restore، Widget Consistency، فیلتر بازه ۲.۸) و بخش‌های Integration / Cross / Stress روی دستگاه
-- **تست‌های جدید ۲.۹ در LAB (نوشته‌شده، اجرا‌نشده):** ۶۰۰۰ نمونه + ۶۰۰۰ نقطه پینگ با Timestamp ثابت، Backup/Restore با بیش از ۵۰۰۰ رکورد، Restore با یک ردیف خراب — این تست‌ها در کد LAB نوشته شده‌اند ولی فقط روی گوشی واقعی قابل اجرا هستند و هنوز اجرا نشده‌اند
-- **تست‌های جدید ۲.۹.۱ در LAB (نوشته‌شده، اجرا‌نشده):** ۵ تست Restore — settings رشته، فیلد settings با نوع اشتباه، last_check رشته، score_total خراب، gaming session با score خراب — هر کدام جداگانه بررسی می‌کنند که restore رد شود و داده + تنظیمات قبلی سالم بمانند؛ فقط روی گوشی واقعی قابل اجرا هستند و هنوز اجرا نشده‌اند
-- **تست‌های جدید ۲.۹.۲ در LAB (نوشته‌شده، اجرا‌نشده):** ۶ تست منفی Restore — عدد به‌شکل String در `samples.time`، Boolean به‌جای عدد در `samples.ok`، عدد به‌شکل String در فیلد اختیاری `samples.avg_ms`، عدد به‌شکل String در `ping_points.ms`، String به‌جای Boolean در `settings.live_ping`، Boolean به‌جای عدد در `settings.interval_sec` — هر کدام بررسی می‌کند که restore با خطای دقیقِ نام فیلد (یعنی اعتبارسنجی پیش از تراکنش) رد شود و داده + تنظیمات قبلی سالم بمانند؛ فقط روی گوشی واقعی قابل اجرا هستند و هنوز اجرا نشده‌اند
-- **تست‌های جدید ۲.۹.۳ در LAB (نوشته‌شده، اجرا‌نشده):** ۹ تست منفی Restore — `version` به‌صورت String `"1"`، `version` به‌صورت Boolean، `log` عددی، `timeline` آبجکت، `hourly` عددی، `blackbox` بولین، `gaming_log` عددی، `gaming_matches` آبجکت، `spikes` عددی — هر کدام بررسی می‌کند که restore با خطای دقیقِ نام فیلد رد شود و دیتابیس، تنظیمات اصلی و تنظیمات گیمینگ قبلی سالم بمانند (مقایسه مقدار همان فیلد قبل و بعد)؛ فقط روی گوشی واقعی قابل اجرا هستند و هنوز اجرا نشده‌اند
-- استرس ۱/۶/۲۴ ساعته؛ مصرف باتری و CPU درازمدت؛ نشت حافظه؛ رندر PDF فارسی روی گوشی
-- DoT ،IPv6 و Captive Portal روی شبکه واقعی ایران؛ رسم نمودار و چرخش صفحه روی گوشی واقعی
-- مهاجرت داده قدیمی ۳ فیلدی به SQLite بعد از به‌روزرسانی از نسخه ۲.۵
-
-## محدودیت‌های صادقانه
-
-- IP سرور واقعی بازی‌ها (مثل CODM) منتشر نمی‌شود؛ تست گیمینگ روی مقصدهای عمومی (Anycast) انجام می‌شود، نه سرور بازی.
-- QUIC واقعی (Handshake کامل) پیاده نشده؛ وضعیت QUIC نامشخص (Unknown) گزارش می‌شود.
-- NetBlocks API عمومی رایگان ندارد؛ فقط سایت آن بررسی می‌شود.
-- نوع NAT و ترتیب بسته‌ها (Packet Reordering) بدون STUN یا دسترسی Root قابل اندازه‌گیری نیست.
-- ضبط ترافیک بازی نیاز به VPNService دارد و فعال نیست.
-
-## نصب
-
-APK را دانلود و نصب کنید. برای مانیتورینگ پس‌زمینه، در تنظیمات گوشی NetWatch را از بهینه‌سازی باتری (Battery Optimization) و Sleeping Apps سامسونگ مستثنا کنید.
+MIT — NetWatch.

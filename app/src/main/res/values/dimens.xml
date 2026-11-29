@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shape — Spec §4 -->
+    <dimen name="nw_radius_hero">32dp</dimen>
+    <dimen name="nw_radius_card">28dp</dimen>
+    <dimen name="nw_radius_inner">24dp</dimen>
+    <dimen name="nw_radius_tile">22dp</dimen>
+    <dimen name="nw_radius_pill">999dp</dimen>
+    <dimen name="nw_radius_icon_square">11dp</dimen>
+
+    <!-- Space — 4dp grid -->
+    <dimen name="nw_gutter">18dp</dimen>
+    <dimen name="nw_header_gutter">22dp</dimen>
+    <dimen name="nw_card_gap">11dp</dimen>
+    <dimen name="nw_space_4">4dp</dimen>
+    <dimen name="nw_space_8">8dp</dimen>
+    <dimen name="nw_space_11">11dp</dimen>
+    <dimen name="nw_space_14">14dp</dimen>
+    <dimen name="nw_space_18">18dp</dimen>
+    <dimen name="nw_space_22">22dp</dimen>
+
+    <!-- Chrome -->
+    <dimen name="nw_tab_height">64dp</dimen>
+    <dimen name="nw_tab_inset">14dp</dimen>
+    <dimen name="nw_tab_radius">26dp</dimen>
+    <dimen name="nw_tab_active_radius">18dp</dimen>
+    <dimen name="nw_dial_size">330dp</dimen>
+    <dimen name="nw_ring_stroke">11dp</dimen>
+    <dimen name="nw_min_touch">48dp</dimen>
+</resources>

@@ -1,0 +1,2 @@
+include ':app'
+rootProject.name = "NetWatch-2026"
