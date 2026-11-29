@@ -41,8 +41,9 @@ class SpeedDialView @JvmOverloads constructor(
             duration = 700
             interpolator = DecelerateInterpolator()
             addUpdateListener {
-                animatedValue = it.animatedValue as Float
-                animatedArc += (animatedValue - animatedArc) * 0.18f
+                val v = it.animatedValue as Float
+                this@SpeedDialView.animatedValue = v
+                animatedArc += (v - animatedArc) * 0.18f
                 invalidate()
             }
             start()
