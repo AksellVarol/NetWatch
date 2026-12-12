@@ -1,0 +1,32 @@
+name: Build NetWatch v2.18.8
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download v2.18.8 source zip from this repo
+        run: |
+          curl -fsSL -o source.zip "https://github.com/${{ github.repository }}/raw/main/NetWatch-source-v2.18.8.zip"
+          mkdir -p src && unzip -q source.zip -d src
+          ls src
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check Android SDK on runner
+        run: echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME/platforms" || ls /usr/local/lib/android/sdk/platforms
+      - name: Test and build debug APK
+        working-directory: src
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleDebug --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetWatch-v2.18.8-debug-apk
+          path: src/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
