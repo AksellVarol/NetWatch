@@ -17,8 +17,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Check Android SDK on runner
+        run: echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME/platforms" || ls /usr/local/lib/android/sdk/platforms
       - name: Test and build debug APK
         working-directory: src
         run: |
